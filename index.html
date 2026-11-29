@@ -2,16 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d9488" />
-  <title>Roommate Match — Responsive Web Prototype</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Roommate Match — Find Your Vibe, Not a Broker</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     html, body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
       margin: 0;
       padding: 0;
       min-height: 100%;
@@ -19,106 +20,84 @@
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
-    *, *::before, *::after {
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-    *::-webkit-scrollbar {
-      display: none;
-      width: 0;
-      height: 0;
-    }
+    *, *::before, *::after { scrollbar-width: none; -ms-overflow-style: none; }
+    *::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
     body {
       background:
-        radial-gradient(circle at 8% 8%, rgba(20, 184, 166, 0.16), transparent 36%),
-        radial-gradient(circle at 92% 14%, rgba(99, 102, 241, 0.15), transparent 38%),
-        radial-gradient(circle at 76% 88%, rgba(245, 158, 11, 0.12), transparent 40%),
+        radial-gradient(circle at 10% 8%, rgba(20, 184, 166, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 15%, rgba(99, 102, 241, 0.14), transparent 38%),
         #f1f5f9;
       color: #0f172a;
-      transition: background 0.3s ease, color 0.3s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
-    body.dark-glass {
+    body.dark-mode {
       background:
-        radial-gradient(circle at 10% 10%, rgba(20, 184, 166, 0.20), transparent 38%),
-        radial-gradient(circle at 90% 16%, rgba(99, 102, 241, 0.22), transparent 40%),
-        radial-gradient(circle at 75% 88%, rgba(245, 158, 11, 0.14), transparent 40%),
-        #0b1120;
+        radial-gradient(circle at 12% 10%, rgba(20, 184, 166, 0.18), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.20), transparent 40%),
+        #090d16;
       color: #f8fafc;
     }
 
-    /* Glassmorphism & Soft Neumorphism Surfaces */
-    .glass-card {
-      background: rgba(255, 255, 255, 0.78);
+    /* Android Material You + Subtle Glass Surfaces */
+    .surface-card {
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow:
-        0 10px 30px -10px rgba(15, 23, 42, 0.09),
-        0 2px 6px rgba(15, 23, 42, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-    .dark-glass .glass-card {
-      background: rgba(30, 41, 59, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow:
-        0 14px 32px -10px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    .glass-header {
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-    }
-    .dark-glass .glass-header {
-      background: rgba(15, 23, 42, 0.84);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
-    }
-
-    .glass-sidebar {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(26px);
-      -webkit-backdrop-filter: blur(26px);
-      border-right: 1px solid rgba(226, 232, 240, 0.9);
-    }
-    .dark-glass .glass-sidebar {
-      background: rgba(15, 23, 42, 0.95);
-      border-right: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .neu-pill {
-      background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(241,245,249,0.82));
       border: 1px solid rgba(226, 232, 240, 0.9);
-      box-shadow:
-        3px 3px 8px rgba(15, 23, 42, 0.06),
-        -2px -2px 6px rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 24px -8px rgba(15, 23, 42, 0.08);
     }
-    .dark-glass .neu-pill {
-      background: linear-gradient(145deg, rgba(30,41,59,0.9), rgba(15,23,42,0.8));
-      border: 1px solid rgba(255,255,255,0.12);
-      box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.35);
+    .dark-mode .surface-card {
+      background: rgba(24, 32, 48, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.5);
+    }
+
+    .surface-bar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-color: rgba(226, 232, 240, 0.85);
+    }
+    .dark-mode .surface-bar {
+      background: rgba(13, 18, 30, 0.92);
+      border-color: rgba(255, 255, 255, 0.09);
     }
 
     .t-main { color: #0f172a; }
     .t-muted { color: #64748b; }
-    .t-input { background: rgba(255, 255, 255, 0.85); border-color: rgba(203, 213, 225, 0.9); color: #0f172a; }
-    .dark-glass .t-main { color: #f8fafc; }
-    .dark-glass .t-muted { color: #94a3b8; }
-    .dark-glass .t-input { background: rgba(15, 23, 42, 0.65); border-color: rgba(255, 255, 255, 0.14); color: #f8fafc; }
+    .t-input { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+    .dark-mode .t-main { color: #f8fafc; }
+    .dark-mode .t-muted { color: #94a3b8; }
+    .dark-mode .t-input { background: rgba(15, 23, 42, 0.78); border-color: rgba(255, 255, 255, 0.14); color: #f8fafc; }
 
-    /* Mobile drawer slide animation */
-    #mobile-drawer-panel {
-      transform: translateX(-100%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Android Splash Loader */
+    @keyframes loadBar {
+      0% { width: 0%; }
+      60% { width: 72%; }
+      100% { width: 100%; }
     }
-    #mobile-drawer-overlay.open #mobile-drawer-panel {
+    .animate-loadbar { animation: loadBar 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Drawer Animation */
+    #side-drawer-panel {
+      transform: translateX(-100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #side-drawer-overlay.open #side-drawer-panel {
       transform: translateX(0);
     }
 
-    .fade-in { animation: fadeIn 0.22s ease-out; }
+    /* Instagram-style Story/Active Ring */
+    .ig-ring {
+      background: linear-gradient(135deg, #14b8a6, #6366f1, #ec4899);
+      padding: 2px;
+    }
+
+    .fade-in { animation: fadeIn 0.2s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .sheet-up { animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
     .pulse-ring { animation: pulseRing 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
     @keyframes pulseRing {
       0% { transform: scale(0.92); opacity: 0.9; }
@@ -128,367 +107,306 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- ==================== AUTH GATE: LOGIN / REGISTER ==================== -->
-  <section id="auth-screen" class="min-h-screen w-full flex items-center justify-center p-4 sm:p-6">
-    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch fade-in">
-      <!-- Brand / Pitch Panel -->
-      <div class="lg:col-span-5 rounded-3xl bg-gradient-to-br from-teal-900 via-teal-800 to-indigo-900 text-white p-6 sm:p-8 flex flex-col justify-between shadow-xl">
-        <div class="space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center">
-              <i data-lucide="home" class="w-6 h-6 text-teal-300"></i>
-            </div>
-            <div>
-              <div class="font-extrabold text-lg leading-tight">Roommate Match</div>
-              <div class="text-xs text-teal-200 font-medium">Verified Shared Living</div>
-            </div>
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight pt-2">
-            Match your vibe before you move in.
-          </h1>
-          <p class="text-xs sm:text-sm text-teal-100/90 leading-relaxed">
-            Skip cramped PGs and sudden rent burdens. Discover verified flats near your hub, chat in-app, and connect via masked proxy calls.
-          </p>
-        </div>
 
-        <div class="space-y-2.5 pt-6 text-xs text-teal-100">
-          <div class="flex items-center gap-2.5 bg-white/10 rounded-xl p-3 border border-white/10">
-            <i data-lucide="sparkles" class="w-4 h-4 text-amber-300 shrink-0"></i>
-            <span>Live lifestyle compatibility scoring (Diet, Sleep, WFH, Budget)</span>
-          </div>
-          <div class="flex items-center gap-2.5 bg-white/10 rounded-xl p-3 border border-white/10">
-            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-300 shrink-0"></i>
-            <span>Phone OTP, Govt ID KYC &amp; Property Verified badges</span>
-          </div>
-          <div class="flex items-center gap-2.5 bg-white/10 rounded-xl p-3 border border-white/10">
-            <i data-lucide="phone-call" class="w-4 h-4 text-sky-300 shrink-0"></i>
-            <span>Privacy-first in-app chat &amp; number-masked voice calls</span>
-          </div>
+  <!-- ==================== 1. ANDROID LAUNCH SPLASH LOADER (0.95s) ==================== -->
+  <div id="android-splash" class="fixed inset-0 z-50 bg-slate-950 text-white flex flex-col items-center justify-center p-6 text-center transition-opacity duration-300">
+    <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-teal-500 to-indigo-600 flex items-center justify-center shadow-2xl mb-4">
+      <i data-lucide="home" class="w-8 h-8 text-white"></i>
+    </div>
+    <div class="text-xl font-extrabold tracking-tight">Roommate Match</div>
+    <p class="text-xs text-slate-400 mt-1 max-w-[260px]">Because trusting a random Facebook flatmate post is an extreme sport.</p>
+    <div class="w-40 h-1.5 bg-slate-800 rounded-full overflow-hidden mt-6">
+      <div class="h-full bg-gradient-to-r from-teal-400 to-indigo-400 rounded-full animate-loadbar"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. DIRECT AUTH SCREEN (LOGIN / REGISTER — ZERO CLUTTER) ==================== -->
+  <section id="auth-screen" class="hidden min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md space-y-5 fade-in">
+      <!-- Minimal App Header -->
+      <div class="text-center space-y-1.5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-600 to-indigo-600 text-white flex items-center justify-center mx-auto shadow-lg">
+          <i data-lucide="home" class="w-6 h-6"></i>
         </div>
+        <h1 class="text-xl font-extrabold t-main tracking-tight">Roommate Match</h1>
+        <p id="auth-sarcastic-line" class="text-xs t-muted">Back again? Tired of your PG's "special" watery Sunday dal?</p>
       </div>
 
-      <!-- Auth Form Panel -->
-      <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
-        <div>
-          <!-- Segmented Switch -->
-          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl t-input border mb-6">
-            <button type="button" id="auth-tab-login" class="py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-sm transition">
-              Login
-            </button>
-            <button type="button" id="auth-tab-register" class="py-2.5 rounded-xl text-xs font-extrabold t-muted transition">
-              Register
-            </button>
-          </div>
-
-          <!-- LOGIN FORM -->
-          <form id="login-form" class="space-y-4">
-            <div>
-              <h2 class="text-lg font-extrabold t-main">Welcome back</h2>
-              <p class="text-xs t-muted mt-0.5">Sign in with your verified mobile number to access your matches.</p>
-            </div>
-            <div>
-              <label for="login-phone" class="block text-xs font-bold t-muted mb-1">Mobile Number</label>
-              <div class="flex gap-2">
-                <input id="login-phone" required type="tel" value="+91 98490 12345" class="flex-1 px-3.5 py-2.5 rounded-xl t-input border text-xs font-semibold" />
-                <button type="button" id="login-send-otp" class="px-3.5 py-2.5 rounded-xl neu-pill text-teal-700 text-xs font-extrabold shrink-0">
-                  Send OTP
-                </button>
-              </div>
-            </div>
-            <div>
-              <label for="login-otp" class="block text-xs font-bold t-muted mb-1">4-Digit OTP</label>
-              <input id="login-otp" required type="text" maxlength="6" placeholder="Enter OTP (demo: 4829)" value="4829" class="w-full px-3.5 py-2.5 rounded-xl t-input border text-xs font-bold tracking-widest" />
-            </div>
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-xs font-extrabold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
-              Sign In &amp; Enter App <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </form>
-
-          <!-- REGISTER FORM -->
-          <form id="register-form" class="hidden space-y-3.5">
-            <div>
-              <h2 class="text-lg font-extrabold t-main">Create your account</h2>
-              <p class="text-xs t-muted mt-0.5">Set your basic profile &amp; lifestyle preferences so we can rank flats for you.</p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="reg-name" class="block text-[11px] font-bold t-muted mb-1">Full Name</label>
-                <input id="reg-name" required type="text" placeholder="e.g., Kiran Reddy" value="Kiran Reddy" class="w-full px-3.5 py-2.5 rounded-xl t-input border text-xs font-semibold" />
-              </div>
-              <div>
-                <label for="reg-phone" class="block text-[11px] font-bold t-muted mb-1">Mobile Number</label>
-                <input id="reg-phone" required type="tel" value="+91 98490 12345" class="w-full px-3.5 py-2.5 rounded-xl t-input border text-xs font-semibold" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div>
-                <label for="reg-role" class="block text-[11px] font-bold t-muted mb-1">Occupation</label>
-                <select id="reg-role" class="w-full px-2.5 py-2 rounded-xl t-input border text-xs font-semibold">
-                  <option value="Working Professional">Working Pro</option>
-                  <option value="Student">Student</option>
-                </select>
-              </div>
-              <div>
-                <label for="reg-diet" class="block text-[11px] font-bold t-muted mb-1">Food</label>
-                <select id="reg-diet" class="w-full px-2.5 py-2 rounded-xl t-input border text-xs font-semibold">
-                  <option value="Veg">Veg</option>
-                  <option value="Non-Veg">Non-Veg</option>
-                  <option value="Flexible">Flexible</option>
-                </select>
-              </div>
-              <div>
-                <label for="reg-sleep" class="block text-[11px] font-bold t-muted mb-1">Sleep</label>
-                <select id="reg-sleep" class="w-full px-2.5 py-2 rounded-xl t-input border text-xs font-semibold">
-                  <option value="Early Sleeper">Early Bird</option>
-                  <option value="Night Owl">Night Owl</option>
-                  <option value="Flexible">Flexible</option>
-                </select>
-              </div>
-              <div>
-                <label for="reg-work" class="block text-[11px] font-bold t-muted mb-1">Work Mode</label>
-                <select id="reg-work" class="w-full px-2.5 py-2 rounded-xl t-input border text-xs font-semibold">
-                  <option value="Hybrid">Hybrid</option>
-                  <option value="Office">Office</option>
-                  <option value="WFH">WFH</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-[11px] font-bold t-muted mb-1">
-                <span>Monthly Rent Budget</span>
-                <span id="reg-budget-val" class="text-teal-600 font-extrabold">₹12,000 / mo</span>
-              </div>
-              <input id="reg-budget" type="range" min="6000" max="25000" step="500" value="12000" class="w-full accent-teal-600" />
-            </div>
-
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-xs font-extrabold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
-              Register &amp; Find Roommates <i data-lucide="sparkles" class="w-4 h-4"></i>
-            </button>
-          </form>
-        </div>
-
-        <div class="pt-5 mt-5 border-t border-slate-300/30 flex items-center justify-between gap-2 text-xs">
-          <span class="t-muted">Just previewing?</span>
-          <button type="button" id="auth-demo-enter" class="font-extrabold text-teal-600 hover:underline">
-            Instant Demo Login &rarr;
+      <!-- Auth Card -->
+      <div class="surface-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <!-- Material 3 Segmented Control -->
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl t-input border">
+          <button type="button" id="auth-tab-login" class="py-2.5 rounded-xl text-xs font-extrabold bg-teal-600 text-white shadow-xs transition">
+            Login
+          </button>
+          <button type="button" id="auth-tab-register" class="py-2.5 rounded-xl text-xs font-extrabold t-muted transition">
+            Register
           </button>
         </div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="login-phone" class="block text-xs font-bold t-muted mb-1">Mobile Number</label>
+            <div class="flex gap-2">
+              <input id="login-phone" required type="tel" value="+91 98490 12345" class="flex-1 px-3.5 py-3 rounded-2xl t-input border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <button type="button" id="login-send-otp" class="px-3.5 py-3 rounded-2xl bg-teal-500/15 text-teal-700 text-xs font-extrabold shrink-0 active:scale-95 transition">
+                Send OTP
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="login-otp" class="block text-xs font-bold t-muted mb-1">4-Digit OTP</label>
+            <input id="login-otp" required type="text" maxlength="6" placeholder="Demo OTP: 4829" value="4829" class="w-full px-3.5 py-3 rounded-2xl t-input border text-xs font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+
+          <!-- Mandatory Legal Consent -->
+          <label class="flex items-start gap-2.5 text-[11px] t-muted cursor-pointer">
+            <input id="login-legal-check" type="checkbox" checked class="mt-0.5 accent-teal-600 w-4 h-4 rounded shrink-0" />
+            <span>
+              I agree to the
+              <button type="button" data-open-legal="terms" class="text-teal-600 font-bold underline">Terms</button>,
+              <button type="button" data-open-legal="privacy" class="text-teal-600 font-bold underline">Privacy Policy</button> &amp;
+              <button type="button" data-open-legal="safety" class="text-teal-600 font-bold underline">Anti-Misuse Rules</button>.
+            </span>
+          </label>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-xs font-extrabold shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
+            Continue to App <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <!-- REGISTER FORM (VERIFICATION ONLY — NO LIFESTYLE QUESTIONS!) -->
+        <form id="register-form" class="hidden space-y-3.5">
+          <div>
+            <label for="reg-name" class="block text-xs font-bold t-muted mb-1">Full Name (As per ID)</label>
+            <input id="reg-name" required type="text" placeholder="e.g., Kiran Reddy" value="Kiran Reddy" class="w-full px-3.5 py-2.5 rounded-2xl t-input border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+
+          <div>
+            <label for="reg-phone" class="block text-xs font-bold t-muted mb-1">1. Phone OTP Verification</label>
+            <div class="flex gap-2">
+              <input id="reg-phone" required type="tel" value="+91 98490 12345" class="flex-1 px-3.5 py-2.5 rounded-2xl t-input border text-xs font-semibold" />
+              <button type="button" id="reg-otp-btn" class="px-3.5 py-2.5 rounded-2xl bg-teal-500/15 text-teal-700 text-xs font-extrabold shrink-0">
+                Verify OTP
+              </button>
+            </div>
+            <p id="reg-otp-status" class="text-[11px] t-muted mt-1">We mask your number—zero spam calls from brokers.</p>
+          </div>
+
+          <div>
+            <label for="reg-id-type" class="block text-xs font-bold t-muted mb-1">2. Identity Verification (KYC)</label>
+            <div class="flex gap-2">
+              <select id="reg-id-type" class="flex-1 px-3 py-2.5 rounded-2xl t-input border text-xs font-semibold">
+                <option value="Aadhaar">Aadhaar (DigiLocker)</option>
+                <option value="PAN">PAN Card</option>
+                <option value="Work/College ID">Work / College ID</option>
+              </select>
+              <button type="button" id="reg-kyc-btn" class="px-3.5 py-2.5 rounded-2xl bg-indigo-500/15 text-indigo-700 text-xs font-extrabold shrink-0">
+                Verify ID
+              </button>
+            </div>
+            <p id="reg-kyc-status" class="text-[11px] t-muted mt-1">Proves you're a real human and not a broker in disguise.</p>
+          </div>
+
+          <!-- Mandatory Legal Consent -->
+          <label class="flex items-start gap-2.5 text-[11px] t-muted cursor-pointer pt-1">
+            <input id="reg-legal-check" type="checkbox" class="mt-0.5 accent-teal-600 w-4 h-4 rounded shrink-0" />
+            <span>
+              I accept the
+              <button type="button" data-open-legal="terms" class="text-teal-600 font-bold underline">Terms</button>,
+              <button type="button" data-open-legal="privacy" class="text-teal-600 font-bold underline">Privacy Policy</button> &amp;
+              <button type="button" data-open-legal="safety" class="text-teal-600 font-bold underline">Zero-Misuse Policy</button>
+              (brokers, scams &amp; harassment = permanent ban).
+            </span>
+          </label>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-xs font-extrabold shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
+            Verify &amp; Create Account <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </button>
+        </form>
       </div>
+
+      <p class="text-center text-[11px] t-muted">
+        Protected by Number Masking &bull;
+        <button type="button" data-open-legal="privacy" class="font-bold text-teal-600 hover:underline">How we keep you safe</button>
+      </p>
     </div>
   </section>
 
-
-  <!-- ==================== MOBILE SLIDE-OUT SIDE PANEL ==================== -->
-  <div id="mobile-drawer-overlay" class="fixed inset-0 z-50 hidden lg:hidden bg-slate-950/60 backdrop-blur-[4px]">
-    <aside id="mobile-drawer-panel" class="glass-sidebar w-[82%] max-w-[300px] h-full flex flex-col justify-between p-5 overflow-y-auto shadow-2xl">
+  <!-- ==================== 3. SLIDE-OUT SIDE PANEL (MOBILE DRAWER) ==================== -->
+  <div id="side-drawer-overlay" class="fixed inset-0 z-50 hidden lg:hidden bg-slate-950/60 backdrop-blur-[4px]">
+    <aside id="side-drawer-panel" class="surface-bar w-[82%] max-w-[300px] h-full flex flex-col justify-between p-5 overflow-y-auto border-r shadow-2xl">
       <div class="space-y-5">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white flex items-center justify-center shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-indigo-600 text-white flex items-center justify-center">
               <i data-lucide="home" class="w-5 h-5"></i>
             </div>
             <div>
               <div class="font-extrabold text-sm t-main">Roommate Match</div>
-              <div class="text-[11px] text-teal-600 font-semibold">Verified Shared Living</div>
+              <div class="text-[10px] text-teal-600 font-bold">Zero-Broker Zone</div>
             </div>
           </div>
-          <button type="button" id="close-mobile-drawer" class="w-8 h-8 rounded-xl neu-pill flex items-center justify-center t-muted" aria-label="Close navigation">
+          <button type="button" id="close-drawer-btn" class="w-8 h-8 rounded-xl t-input border flex items-center justify-center t-muted" aria-label="Close menu">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <!-- User Summary -->
-        <div class="glass-card rounded-2xl p-3.5 flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 user-avatar-sync">KR</div>
+        <div class="surface-card rounded-2xl p-3 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-teal-600 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 user-avatar-sync">KR</div>
           <div class="min-w-0">
             <div class="text-xs font-extrabold t-main truncate user-name-sync">Kiran Reddy</div>
-            <div class="text-[11px] t-muted truncate user-role-sync">Working Professional</div>
-            <div class="text-[10px] font-bold text-teal-600 mt-0.5 trust-score-sync">Trust Score: 0/100</div>
+            <div class="text-[10px] font-bold text-emerald-600 trust-score-sync">Trust Score: 35/100</div>
           </div>
         </div>
 
-        <!-- Nav Links -->
         <nav class="space-y-1">
-          <button type="button" data-nav="discover" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+          <button type="button" data-nav="discover" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition">
             <i data-lucide="compass" class="w-4 h-4"></i> Discover Flats
           </button>
-          <button type="button" data-nav="saved" class="side-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+          <button type="button" data-nav="chat" class="side-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold transition">
+            <span class="flex items-center gap-3"><i data-lucide="message-circle" class="w-4 h-4"></i> DMs &amp; Masked Calls</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white">2</span>
+          </button>
+          <button type="button" data-nav="saved" class="side-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold transition">
             <span class="flex items-center gap-3"><i data-lucide="bookmark" class="w-4 h-4"></i> Saved Shortlist</span>
             <span class="saved-badge px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-500/15 text-indigo-600">1</span>
           </button>
-          <button type="button" data-nav="chat" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
-            <i data-lucide="message-circle" class="w-4 h-4"></i> Matches &amp; Masked Calls
-          </button>
-          <button type="button" data-nav="post" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+          <button type="button" data-nav="post" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition">
             <i data-lucide="plus-circle" class="w-4 h-4"></i> Post Vacant Room
           </button>
-          <button type="button" data-nav="verify" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
-            <i data-lucide="shield-check" class="w-4 h-4"></i> Verification Center
+          <button type="button" data-nav="profile" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition">
+            <i data-lucide="sliders" class="w-4 h-4"></i> Lifestyle &amp; KYC
           </button>
-          <button type="button" data-nav="profile" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
-            <i data-lucide="sliders" class="w-4 h-4"></i> Lifestyle Preferences
+          <button type="button" data-open-legal="safety" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold t-main hover:bg-teal-500/10 transition">
+            <i data-lucide="scale" class="w-4 h-4 text-amber-600"></i> Legal, Privacy &amp; Safety
           </button>
         </nav>
-
-        <!-- Plan Card -->
-        <div class="rounded-2xl p-3.5 bg-gradient-to-r from-teal-700 to-indigo-700 text-white space-y-2 shadow-md">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] uppercase tracking-wider font-bold text-teal-200 plan-kicker-sync">Free Plan</span>
-            <span class="text-[11px] font-extrabold quota-sync">5/5 left</span>
-          </div>
-          <button type="button" class="open-plus-trigger w-full py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">
-            Upgrade to Plus
-          </button>
-        </div>
       </div>
 
-      <div class="pt-4 border-t border-slate-300/30 space-y-2">
-        <button type="button" class="theme-toggle-trigger w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl neu-pill text-xs font-bold t-main">
-          <span class="flex items-center gap-2"><i data-lucide="moon" class="w-4 h-4 text-indigo-500"></i> Dark Glass Mode</span>
-          <span class="theme-state-sync px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-200 text-slate-700">OFF</span>
+      <div class="space-y-2 pt-4 border-t border-slate-300/30">
+        <button type="button" class="theme-toggle-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl t-input border text-xs font-bold t-main">
+          <span class="flex items-center gap-2"><i data-lucide="moon" class="w-4 h-4 text-indigo-500"></i> Dark Mode</span>
+          <span class="theme-pill-sync px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-200 text-slate-700">OFF</span>
         </button>
-        <button type="button" class="logout-trigger w-full flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-500/10 transition">
+        <button type="button" class="logout-btn w-full flex items-center justify-center gap-2 py-2.5 rounded-2xl text-xs font-bold text-rose-600 hover:bg-rose-500/10 transition">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Sign Out
         </button>
       </div>
     </aside>
   </div>
 
-  <!-- ==================== DESKTOP + MOBILE SHELL ==================== -->
+  <!-- ==================== 4. MAIN APP WORKSPACE (HIDDEN UNTIL LOGGED IN) ==================== -->
   <div id="app-workspace" class="hidden flex flex-1 min-h-screen">
 
-    <!-- PERSISTENT DESKTOP SIDEBAR (Hidden on mobile, cleanly visible on lg+) -->
-    <aside class="hidden lg:flex lg:flex-col lg:justify-between lg:w-68 xl:w-72 shrink-0 glass-sidebar sticky top-0 h-screen p-5 overflow-y-auto z-20">
-      <div class="space-y-6">
-        <!-- Brand -->
+    <!-- Desktop Sidebar (lg+) -->
+    <aside class="hidden lg:flex lg:flex-col lg:justify-between lg:w-68 xl:w-72 shrink-0 surface-bar border-r sticky top-0 h-screen p-5 overflow-y-auto z-20">
+      <div class="space-y-5">
         <div class="flex items-center gap-3 px-1">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white flex items-center justify-center shadow-md">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-600 to-indigo-600 text-white flex items-center justify-center shadow-md">
             <i data-lucide="home" class="w-5 h-5"></i>
           </div>
           <div>
             <div class="font-extrabold text-base t-main leading-tight">Roommate Match</div>
-            <div class="text-[11px] text-teal-600 font-semibold">Verified Shared Living</div>
+            <div class="text-[11px] text-teal-600 font-bold">Zero-Broker Zone</div>
           </div>
         </div>
 
-        <!-- User Summary -->
-        <div class="glass-card rounded-2xl p-3.5 flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 user-avatar-sync">KR</div>
+        <div class="surface-card rounded-2xl p-3 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-teal-600 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 user-avatar-sync">KR</div>
           <div class="min-w-0">
             <div class="text-xs font-extrabold t-main truncate user-name-sync">Kiran Reddy</div>
-            <div class="text-[11px] t-muted truncate user-role-sync">Working Professional</div>
-            <div class="text-[10px] font-bold text-teal-600 mt-0.5 trust-score-sync">Trust Score: 0/100</div>
+            <div class="text-[10px] font-bold text-emerald-600 trust-score-sync">Trust Score: 35/100</div>
           </div>
         </div>
 
-        <!-- Desktop Navigation -->
         <nav class="space-y-1">
-          <div class="text-[10px] font-bold uppercase tracking-wider t-muted px-3 mb-2">Menu</div>
-          <button type="button" data-nav="discover" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+          <button type="button" data-nav="discover" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition">
             <i data-lucide="compass" class="w-4 h-4"></i> Discover Flats
           </button>
-          <button type="button" data-nav="saved" class="side-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+          <button type="button" data-nav="chat" class="side-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold transition">
+            <span class="flex items-center gap-3"><i data-lucide="message-circle" class="w-4 h-4"></i> DMs &amp; Masked Calls</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white">2</span>
+          </button>
+          <button type="button" data-nav="saved" class="side-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold transition">
             <span class="flex items-center gap-3"><i data-lucide="bookmark" class="w-4 h-4"></i> Saved Shortlist</span>
             <span class="saved-badge px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-500/15 text-indigo-600">1</span>
           </button>
-          <button type="button" data-nav="chat" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
-            <i data-lucide="message-circle" class="w-4 h-4"></i> Matches &amp; Masked Calls
-          </button>
-          <button type="button" data-nav="post" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+          <button type="button" data-nav="post" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition">
             <i data-lucide="plus-circle" class="w-4 h-4"></i> Post Vacant Room
           </button>
-          <button type="button" data-nav="verify" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
-            <i data-lucide="shield-check" class="w-4 h-4"></i> Verification Center
+          <button type="button" data-nav="profile" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition">
+            <i data-lucide="sliders" class="w-4 h-4"></i> Lifestyle &amp; KYC
           </button>
-          <button type="button" data-nav="profile" class="side-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
-            <i data-lucide="sliders" class="w-4 h-4"></i> Lifestyle Preferences
+          <button type="button" data-open-legal="safety" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold t-main hover:bg-teal-500/10 transition">
+            <i data-lucide="scale" class="w-4 h-4 text-amber-600"></i> Legal, Privacy &amp; Safety
           </button>
         </nav>
       </div>
 
-      <!-- Bottom Sidebar Controls -->
-      <div class="space-y-3 pt-4 border-t border-slate-300/30">
-        <div class="rounded-2xl p-3.5 bg-gradient-to-r from-teal-700 to-indigo-700 text-white space-y-2 shadow-md">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] uppercase tracking-wider font-bold text-teal-200 plan-kicker-sync">Free Plan</span>
-            <span class="text-[11px] font-extrabold quota-sync">5/5 left</span>
-          </div>
-          <button type="button" class="open-plus-trigger w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
-            Upgrade to Plus
-          </button>
-        </div>
-
-        <button type="button" class="theme-toggle-trigger w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl neu-pill text-xs font-bold t-main transition">
-          <span class="flex items-center gap-2"><i data-lucide="moon" class="w-4 h-4 text-indigo-500"></i> Dark Glass Mode</span>
-          <span class="theme-state-sync px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-200 text-slate-700">OFF</span>
+      <div class="space-y-2 pt-4 border-t border-slate-300/30">
+        <button type="button" class="open-plus-btn w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 text-xs font-extrabold shadow-xs">
+          Upgrade to Plus (<span class="quota-sync">5/5</span>)
         </button>
-        <button type="button" class="logout-trigger w-full flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-500/10 transition">
+        <button type="button" class="theme-toggle-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl t-input border text-xs font-bold t-main">
+          <span class="flex items-center gap-2"><i data-lucide="moon" class="w-4 h-4 text-indigo-500"></i> Dark Mode</span>
+          <span class="theme-pill-sync px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-200 text-slate-700">OFF</span>
+        </button>
+        <button type="button" class="logout-btn w-full flex items-center justify-center gap-2 py-2 rounded-2xl text-xs font-bold text-rose-600 hover:bg-rose-500/10 transition">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Sign Out
         </button>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT COLUMN -->
+    <!-- Main Column -->
     <div class="flex-1 flex flex-col min-w-0">
 
-      <!-- TOP BAR (Responsive for both mobile & desktop) -->
-      <header class="glass-header sticky top-0 z-30 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <!-- Hamburger Menu Button (Mobile/Tablet only) -->
-          <button type="button" id="open-mobile-drawer" class="lg:hidden w-9 h-9 rounded-xl neu-pill flex items-center justify-center t-main shrink-0 active:scale-95 transition" aria-label="Open menu">
+      <!-- Android Material Top App Bar -->
+      <header id="main-top-bar" class="surface-bar border-b sticky top-0 z-30 px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button type="button" id="open-drawer-btn" class="lg:hidden w-9 h-9 rounded-full hover:bg-slate-500/10 flex items-center justify-center t-main shrink-0 active:scale-90 transition" aria-label="Open menu">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
           <div class="min-w-0">
-            <h1 id="page-title" class="text-base sm:text-lg font-extrabold t-main truncate">Discover Flats</h1>
-            <p id="page-subtitle" class="text-[11px] text-teal-600 font-semibold truncate">Hyderabad &bull; Live Lifestyle Compatibility</p>
+            <h2 id="top-title" class="text-base font-extrabold t-main truncate">Discover</h2>
+            <p id="top-sub" class="text-[11px] t-muted truncate">Hyderabad &bull; Survive rent without a PG</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" class="open-plus-trigger px-3 py-1.5 rounded-xl neu-pill text-amber-700 text-xs font-bold flex items-center gap-1.5">
-            <i data-lucide="search" class="w-3.5 h-3.5"></i>
-            <span class="quota-sync">5/5 left</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" class="open-plus-btn px-2.5 py-1.5 rounded-full bg-amber-500/15 text-amber-700 text-[11px] font-extrabold flex items-center gap-1">
+            <i data-lucide="search" class="w-3 h-3"></i>
+            <span class="quota-sync">5/5</span>
           </button>
-          <button type="button" class="open-plus-trigger hidden sm:inline-flex px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-xs font-extrabold items-center gap-1.5 shadow-sm hover:opacity-95 transition">
-            <i data-lucide="crown" class="w-3.5 h-3.5"></i>
-            <span class="plus-btn-sync">Go Plus</span>
+          <button type="button" data-open-legal="safety" class="w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-700 flex items-center justify-center" title="Safety & Anti-Misuse Policy">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
           </button>
         </div>
       </header>
 
-      <!-- PAGE CONTENT -->
-      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 pb-24 lg:pb-10">
+      <!-- Main Scroll Content -->
+      <main class="flex-1 w-full max-w-5xl mx-auto px-3.5 sm:px-6 py-4 pb-24 lg:pb-10">
 
         <!-- ==================== VIEW: DISCOVER ==================== -->
-        <section id="view-discover" class="app-view space-y-5 fade-in">
-          <!-- Compact Hero Strip -->
-          <div class="rounded-3xl bg-gradient-to-r from-teal-900 via-teal-800 to-indigo-900 text-white p-5 sm:p-6 shadow-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="max-w-xl">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-teal-200 text-[11px] font-semibold mb-2">
-                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-300"></i>
-                Verified Profiles &bull; In-App Chat &bull; Masked Calls
-              </div>
-              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Find a compatible roommate, not just a spare bed.</h2>
-              <p class="text-xs sm:text-sm text-teal-100/90 mt-1">Skip cramped PGs and sudden rent burdens. Match by diet, sleep cycle, WFH routine, and budget.</p>
+        <section id="view-discover" class="app-view space-y-4 fade-in">
+          <!-- Sarcastic Nudge Banner -->
+          <div class="surface-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3 border-l-4 border-l-teal-600">
+            <div class="text-xs t-main leading-snug">
+              <strong>Pro tip:</strong> Tell us if you're a 3 AM gamer or a 6 AM yoga person so we don't pair you with your worst nightmare.
             </div>
-            <div class="flex flex-wrap gap-2 shrink-0">
-              <button type="button" data-nav="profile" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition shadow">
-                Tune Lifestyle Quiz
-              </button>
-              <button type="button" data-nav="post" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold transition">
-                Post Vacant Room
-              </button>
-            </div>
+            <button type="button" data-nav="profile" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-[11px] font-extrabold shrink-0">
+              Set Vibe
+            </button>
           </div>
 
-          <!-- Search & Filter Bar -->
-          <div class="glass-card rounded-2xl p-4 space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
-              <div class="lg:col-span-3">
-                <label for="f-location" class="block text-[11px] font-bold t-muted mb-1">Location Hub</label>
-                <select id="f-location" class="w-full px-3 py-2.5 rounded-xl t-input border text-xs font-bold">
+          <!-- Compact Android Search + Filter Chips -->
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2">
+              <div class="flex-1 relative">
+                <i data-lucide="map-pin" class="w-4 h-4 text-teal-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <select id="f-location" class="w-full pl-9 pr-3 py-2.5 rounded-2xl surface-card text-xs font-bold t-main focus:outline-none">
                   <option value="All">All Hyderabad Hubs (15 km)</option>
                   <option value="Gachibowli">Gachibowli (5 km)</option>
                   <option value="Madhapur">Madhapur / HITEC City</option>
@@ -496,127 +414,128 @@
                   <option value="Jubilee Hills">Jubilee Hills</option>
                 </select>
               </div>
-              <div class="lg:col-span-2">
-                <label for="f-sort" class="block text-[11px] font-bold t-muted mb-1">Sort By</label>
-                <select id="f-sort" class="w-full px-3 py-2.5 rounded-xl t-input border text-xs font-bold">
-                  <option value="match">Best Match %</option>
-                  <option value="nearest">Nearest First</option>
-                  <option value="cheapest">Cheapest First</option>
-                </select>
-              </div>
-              <div class="lg:col-span-2">
-                <label for="f-furnishing" class="block text-[11px] font-bold t-muted mb-1">Furnishing</label>
-                <select id="f-furnishing" class="w-full px-3 py-2.5 rounded-xl t-input border text-xs font-bold">
-                  <option value="All">Any Furnishing</option>
-                  <option value="Fully Furnished">Fully Furnished</option>
-                  <option value="Semi-Furnished">Semi-Furnished</option>
-                </select>
-              </div>
-              <div class="lg:col-span-2">
-                <label for="f-rooms" class="block text-[11px] font-bold t-muted mb-1">Rooms Vacant</label>
-                <select id="f-rooms" class="w-full px-3 py-2.5 rounded-xl t-input border text-xs font-bold">
-                  <option value="0">Any Vacancy</option>
-                  <option value="1">1+ Room</option>
-                  <option value="2">2+ Rooms</option>
-                </select>
-              </div>
-              <div class="lg:col-span-3 flex gap-2">
-                <button type="button" id="apply-search-btn" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5 active:scale-95 transition">
-                  <i data-lucide="search" class="w-3.5 h-3.5"></i> Search
-                </button>
-                <button type="button" id="reset-search-btn" class="py-2.5 px-3 rounded-xl neu-pill t-main text-xs font-bold">
-                  Reset
-                </button>
-              </div>
+              <button type="button" id="open-filter-btn" class="px-3.5 py-2.5 rounded-2xl bg-teal-600 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm shrink-0 active:scale-95 transition">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Filter
+              </button>
             </div>
 
-            <!-- Secondary Row: Max Rent + Plus Advanced Filters -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-300/30">
-              <div class="flex flex-wrap items-center gap-2.5">
-                <label class="inline-flex items-center gap-2 text-xs font-bold t-main">
-                  Max Rent:
-                  <input id="f-max-rent" type="range" min="7000" max="25000" step="1000" value="25000" class="w-24 accent-teal-600" />
-                  <span id="f-max-rent-val" class="text-teal-600 font-extrabold">₹25k</span>
-                </label>
-                <button type="button" id="chip-verified" class="px-3 py-1.5 rounded-full text-[11px] font-bold neu-pill t-main flex items-center gap-1">
-                  <i data-lucide="lock" class="w-3 h-3 text-amber-500 plus-lock-icon"></i> Verified Only (Plus)
-                </button>
-                <button type="button" id="chip-diet" class="px-3 py-1.5 rounded-full text-[11px] font-bold neu-pill t-main flex items-center gap-1">
-                  <i data-lucide="lock" class="w-3 h-3 text-amber-500 plus-lock-icon"></i> Exact Diet (Plus)
-                </button>
-              </div>
-              <div class="text-xs t-muted font-medium">
-                Showing <strong id="results-count" class="t-main">0</strong> flats
-              </div>
+            <div class="flex items-center gap-2 overflow-x-auto py-0.5">
+              <button type="button" data-sort="match" class="sort-chip shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold transition">Best Vibe %</button>
+              <button type="button" data-sort="nearest" class="sort-chip shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold transition">Nearest</button>
+              <button type="button" data-sort="cheapest" class="sort-chip shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold transition">Cheapest</button>
+              <button type="button" id="chip-verified" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold surface-card t-main flex items-center gap-1">
+                <i data-lucide="lock" class="w-3 h-3 text-amber-500 plus-lock-icon"></i> Verified Only
+              </button>
+              <button type="button" id="chip-diet" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold surface-card t-main flex items-center gap-1">
+                <i data-lucide="lock" class="w-3 h-3 text-amber-500 plus-lock-icon"></i> Exact Diet
+              </button>
             </div>
           </div>
 
-          <!-- Responsive Listing Grid (1 col mobile, 2 col tablet, 3 col desktop) -->
+          <div class="flex items-center justify-between text-[11px] px-1">
+            <span class="t-muted font-medium">Showing <strong id="results-count" class="t-main">0</strong> verified non-PG flats</span>
+            <span class="text-teal-600 font-bold">0% Brokerage</span>
+          </div>
+
+          <!-- Responsive Cards -->
           <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
         </section>
 
         <!-- ==================== VIEW: SAVED SHORTLIST ==================== -->
         <section id="view-saved" class="app-view hidden space-y-4 fade-in">
-          <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+          <div class="surface-card rounded-2xl p-4 flex items-center justify-between">
             <div>
-              <h2 class="text-sm font-extrabold t-main">Saved Shortlist</h2>
-              <p class="text-xs t-muted">Compare your bookmarked flats side by side.</p>
+              <h3 class="text-sm font-extrabold t-main">Saved Shortlist</h3>
+              <p class="text-xs t-muted">Flats you liked before overthinking for 3 days.</p>
             </div>
-            <button type="button" data-nav="discover" class="px-3.5 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold">Browse All</button>
+            <button type="button" data-nav="discover" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold">Browse</button>
           </div>
           <div id="saved-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
         </section>
 
-        <!-- ==================== VIEW: MATCHES & CHAT ==================== -->
+        <!-- ==================== VIEW: INSTAGRAM-STYLE DM CHAT ==================== -->
         <section id="view-chat" class="app-view hidden fade-in">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <!-- Conversations List -->
-            <div class="lg:col-span-4 glass-card rounded-2xl p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <h2 class="text-sm font-extrabold t-main">Matched Roommates</h2>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/15 text-teal-600">Private</span>
+
+            <!-- IG DM Inbox List (hidden on mobile when a thread is open!) -->
+            <div id="ig-inbox-pane" class="lg:col-span-4 space-y-3">
+              <!-- Active Now / Stories-like Match Row -->
+              <div class="surface-card rounded-2xl p-3.5">
+                <div class="text-[11px] font-extrabold t-muted uppercase tracking-wider mb-2.5">Active Matches</div>
+                <div id="ig-stories-row" class="flex items-center gap-3.5 overflow-x-auto pb-1"></div>
               </div>
-              <div id="chat-list" class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0"></div>
+
+              <!-- Messages List -->
+              <div class="surface-card rounded-2xl overflow-hidden">
+                <div class="px-4 py-3 border-b border-slate-300/25 flex items-center justify-between">
+                  <span class="text-xs font-extrabold t-main">Messages</span>
+                  <span class="text-[11px] font-bold text-teal-600">Privacy Shield On</span>
+                </div>
+                <div id="ig-thread-list" class="divide-y divide-slate-300/20"></div>
+              </div>
             </div>
 
-            <!-- Active Chat Thread -->
-            <div class="lg:col-span-8 glass-card rounded-2xl flex flex-col min-h-[480px] overflow-hidden">
-              <div class="p-4 border-b border-slate-300/30 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                  <div id="chat-avatar" class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">AR</div>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1.5">
-                      <span id="chat-name" class="text-sm font-extrabold t-main truncate">Arjun Rao</span>
-                      <i data-lucide="badge-check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+            <!-- IG Full DM Conversation Thread -->
+            <div id="ig-thread-pane" class="hidden lg:flex lg:col-span-8 surface-card rounded-3xl flex-col h-[calc(100dvh-165px)] lg:h-[600px] overflow-hidden">
+              <!-- IG DM Header -->
+              <div class="px-3.5 py-3 border-b border-slate-300/25 flex items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <button type="button" id="ig-back-btn" class="lg:hidden w-8 h-8 rounded-full hover:bg-slate-500/10 flex items-center justify-center t-main shrink-0" aria-label="Back to inbox">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                  </button>
+                  <div class="relative shrink-0">
+                    <div class="ig-ring rounded-full">
+                      <div id="dm-avatar" class="w-9 h-9 rounded-full bg-slate-900 text-white font-extrabold text-xs flex items-center justify-center">AR</div>
                     </div>
-                    <div id="chat-sub" class="text-xs t-muted truncate">My Home Vihanga &bull; 95% Match</div>
+                    <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white"></span>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1">
+                      <span id="dm-name" class="text-xs font-extrabold t-main truncate">Arjun Rao</span>
+                      <i data-lucide="badge-check" class="w-3.5 h-3.5 text-sky-500 shrink-0"></i>
+                    </div>
+                    <div id="dm-status" class="text-[10px] t-muted truncate">Active now &bull; 95% Match</div>
                   </div>
                 </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" id="vibe-btn" class="px-3 py-2 rounded-xl text-xs font-bold border border-teal-500 text-teal-600 transition">Confirm Vibe OK</button>
-                  <button type="button" id="masked-call-btn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200/80 text-slate-500 flex items-center gap-1.5 transition">
-                    <i data-lucide="phone" class="w-3.5 h-3.5"></i> Masked Call
+
+                <!-- Right Actions: Vibe OK + Masked Call + Report Safety -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" id="dm-vibe-btn" class="px-2.5 py-1.5 rounded-full text-[11px] font-extrabold border border-teal-500 text-teal-600 transition">
+                    Vibe OK?
+                  </button>
+                  <button type="button" id="dm-call-btn" class="w-9 h-9 rounded-full bg-slate-200/80 text-slate-500 flex items-center justify-center transition" title="Masked Call">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" id="dm-report-btn" class="w-9 h-9 rounded-full bg-rose-500/10 text-rose-600 flex items-center justify-center transition" title="Report or Block User">
+                    <i data-lucide="flag" class="w-4 h-4"></i>
                   </button>
                 </div>
               </div>
 
-              <div class="bg-indigo-500/10 border-b border-indigo-400/20 px-4 py-2 text-[11px] text-indigo-600 font-semibold flex items-center gap-2">
-                <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
-                Personal numbers stay hidden. Confirm Vibe OK to unlock the Masked Proxy Call bridge.
+              <!-- Anti-Scam Safety Strip -->
+              <div class="bg-amber-500/10 px-3.5 py-1.5 text-[10px] text-amber-800 font-semibold flex items-center justify-between gap-2 shrink-0">
+                <span>Never pay a booking deposit before visiting the flat in person.</span>
+                <button type="button" data-open-legal="safety" class="underline font-extrabold shrink-0">Rules</button>
               </div>
 
-              <div id="chat-messages" class="flex-1 p-4 space-y-3 overflow-y-auto max-h-[340px]"></div>
+              <!-- IG Messages Feed -->
+              <div id="dm-messages" class="flex-1 p-3.5 space-y-2.5 overflow-y-auto"></div>
 
-              <div class="p-3.5 border-t border-slate-300/30 space-y-2">
+              <!-- Typing Indicator -->
+              <div id="dm-typing" class="hidden px-4 pb-1 text-[11px] t-muted italic">Typing...</div>
+
+              <!-- IG Rounded Pill Composer -->
+              <div class="p-3 border-t border-slate-300/25 space-y-2 shrink-0">
                 <div class="flex items-center gap-1.5 overflow-x-auto">
-                  <button type="button" data-quick="Hi! Is the room still available?" class="shrink-0 px-3 py-1 rounded-full neu-pill text-[11px] font-bold t-main">Still available?</button>
-                  <button type="button" data-quick="What is the monthly Wi-Fi & electricity split?" class="shrink-0 px-3 py-1 rounded-full neu-pill text-[11px] font-bold t-main">Utility split?</button>
-                  <button type="button" data-quick="Vibe looks great! Ready for a quick masked call?" class="shrink-0 px-3 py-1 rounded-full neu-pill text-[11px] font-bold t-main">Ready for call?</button>
+                  <button type="button" data-quick="Hey! Is the room still free or did a broker hijack it?" class="shrink-0 px-3 py-1 rounded-full t-input border text-[11px] font-semibold">Still free?</button>
+                  <button type="button" data-quick="How much is the electricity + Wi-Fi split?" class="shrink-0 px-3 py-1 rounded-full t-input border text-[11px] font-semibold">Utility split?</button>
+                  <button type="button" data-quick="Vibe passes! Let's hop on a masked call." class="shrink-0 px-3 py-1 rounded-full t-input border text-[11px] font-semibold">Masked call?</button>
                 </div>
-                <form id="chat-form" class="flex gap-2">
-                  <input id="chat-input" type="text" placeholder="Type a message (10-digit numbers auto-masked)..." class="flex-1 px-3.5 py-2.5 rounded-xl t-input border text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
-                  <button type="submit" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
-                    Send <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                <form id="dm-form" class="flex items-center gap-2 rounded-full t-input border px-3 py-1.5">
+                  <button type="button" id="dm-heart-quick" class="text-rose-500 hover:scale-110 transition text-sm" title="Send heart">❤️</button>
+                  <input id="dm-input" type="text" placeholder="Message... (numbers auto-masked)" class="flex-1 bg-transparent text-xs t-main focus:outline-none py-1" />
+                  <button type="submit" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-teal-600 to-indigo-600 text-white text-xs font-extrabold active:scale-95 transition">
+                    Send
                   </button>
                 </form>
               </div>
@@ -625,170 +544,125 @@
         </section>
 
         <!-- ==================== VIEW: POST VACANT ROOM ==================== -->
-        <section id="view-post" class="app-view hidden max-w-2xl mx-auto space-y-4 fade-in">
-          <div class="rounded-2xl bg-gradient-to-r from-teal-800 to-indigo-800 text-white p-5 shadow-md">
-            <h2 class="text-base font-extrabold">Flatmate Left Suddenly? Or Flat Owner?</h2>
-            <p class="text-xs text-teal-100 mt-1">Post your verified vacancy to attract compatible roommates and keep rent splits even.</p>
+        <section id="view-post" class="app-view hidden max-w-xl mx-auto space-y-4 fade-in">
+          <div class="rounded-3xl bg-gradient-to-r from-teal-800 to-indigo-900 text-white p-5 shadow-md">
+            <h3 class="text-base font-extrabold">Roommate bailed on the 30th?</h3>
+            <p class="text-xs text-teal-100 mt-1">Post your vacant room in 30 seconds before your wallet cries. Brokers will be banned on sight.</p>
           </div>
 
-          <form id="post-form" class="glass-card rounded-2xl p-5 space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <form id="post-form" class="surface-card rounded-3xl p-5 space-y-4">
+            <div>
+              <label for="p-title" class="block text-xs font-bold t-muted mb-1">Flat / Society Title</label>
+              <input id="p-title" required type="text" placeholder="e.g., My Home Avatar — 1 Room Vacant" class="w-full px-3.5 py-2.5 rounded-2xl t-input border text-xs font-semibold" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="p-title" class="block text-xs font-bold t-muted mb-1">Flat / Society Title</label>
-                <input id="p-title" required type="text" placeholder="e.g., My Home Avatar — 1 Room Vacant" class="w-full px-3.5 py-2.5 rounded-xl t-input border text-xs font-medium" />
-              </div>
-              <div>
-                <label for="p-loc" class="block text-xs font-bold t-muted mb-1">Area / Hub</label>
-                <select id="p-loc" class="w-full px-3.5 py-2.5 rounded-xl t-input border text-xs font-bold">
+                <label for="p-loc" class="block text-xs font-bold t-muted mb-1">Area</label>
+                <select id="p-loc" class="w-full px-3 py-2.5 rounded-2xl t-input border text-xs font-bold">
                   <option value="Gachibowli">Gachibowli</option>
                   <option value="Madhapur">Madhapur</option>
                   <option value="Kondapur">Kondapur</option>
                   <option value="Jubilee Hills">Jubilee Hills</option>
                 </select>
               </div>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div>
-                <label for="p-rent" class="block text-xs font-bold t-muted mb-1">Rent (₹)</label>
-                <input id="p-rent" required type="number" value="11000" min="4000" max="40000" class="w-full px-3 py-2.5 rounded-xl t-input border text-xs font-bold" />
-              </div>
-              <div>
-                <label for="p-dep" class="block text-xs font-bold t-muted mb-1">Deposit (₹)</label>
-                <input id="p-dep" required type="number" value="20000" min="0" max="100000" class="w-full px-3 py-2.5 rounded-xl t-input border text-xs font-bold" />
-              </div>
               <div>
                 <label for="p-furn" class="block text-xs font-bold t-muted mb-1">Furnishing</label>
-                <select id="p-furn" class="w-full px-3 py-2.5 rounded-xl t-input border text-xs font-bold">
+                <select id="p-furn" class="w-full px-3 py-2.5 rounded-2xl t-input border text-xs font-bold">
                   <option value="Fully Furnished">Fully Furnished</option>
                   <option value="Semi-Furnished">Semi-Furnished</option>
                 </select>
               </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label for="p-rent" class="block text-xs font-bold t-muted mb-1">Rent (₹)</label>
+                <input id="p-rent" required type="number" value="11000" min="4000" max="40000" class="w-full px-3 py-2.5 rounded-2xl t-input border text-xs font-bold" />
+              </div>
+              <div>
+                <label for="p-dep" class="block text-xs font-bold t-muted mb-1">Deposit (₹)</label>
+                <input id="p-dep" required type="number" value="20000" min="0" max="100000" class="w-full px-3 py-2.5 rounded-2xl t-input border text-xs font-bold" />
+              </div>
               <div>
                 <label for="p-rooms" class="block text-xs font-bold t-muted mb-1">Rooms</label>
-                <select id="p-rooms" class="w-full px-3 py-2.5 rounded-xl t-input border text-xs font-bold">
-                  <option value="1">1 Room</option>
-                  <option value="2">2 Rooms</option>
+                <select id="p-rooms" class="w-full px-2.5 py-2.5 rounded-2xl t-input border text-xs font-bold">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
                 </select>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <label class="flex items-start gap-3 p-3.5 rounded-xl border-2 border-teal-500/70 bg-teal-500/10 cursor-pointer">
-                <input type="radio" name="p-tier" value="standard" checked class="mt-1 accent-teal-600" />
+            <div class="space-y-2">
+              <label class="flex items-start gap-2.5 p-3 rounded-2xl border-2 border-teal-500/70 bg-teal-500/10 cursor-pointer">
+                <input type="radio" name="p-tier" value="standard" checked class="mt-0.5 accent-teal-600" />
                 <div>
                   <div class="text-xs font-bold t-main">Standard Flatmate Post — Free</div>
-                  <div class="text-[11px] t-muted">Visible in radius search with ID badge.</div>
+                  <div class="text-[11px] t-muted">Verified ID badge + radius visibility.</div>
                 </div>
               </label>
-              <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-300/40 t-input cursor-pointer">
-                <input type="radio" name="p-tier" value="featured" class="mt-1 accent-amber-500" />
+              <label class="flex items-start gap-2.5 p-3 rounded-2xl border t-input cursor-pointer">
+                <input type="radio" name="p-tier" value="featured" class="mt-0.5 accent-amber-500" />
                 <div>
                   <div class="text-xs font-bold t-main">Featured Owner / Urgent — ₹499</div>
-                  <div class="text-[11px] t-muted">Top placement + Property Verified badge.</div>
+                  <div class="text-[11px] t-muted">Top search slot + Property Verified badge.</div>
                 </div>
               </label>
             </div>
 
-            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-xs font-extrabold shadow-md">
-              Publish Verified Listing
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-xs font-extrabold shadow-md">
+              Publish Verified Vacancy
             </button>
           </form>
         </section>
 
-        <!-- ==================== VIEW: VERIFICATION CENTER ==================== -->
-        <section id="view-verify" class="app-view hidden max-w-2xl mx-auto space-y-4 fade-in">
-          <div class="glass-card rounded-2xl p-5 flex items-center justify-between">
-            <div>
-              <div class="text-xs font-bold t-muted">Your Trust Score</div>
-              <div id="verify-score-big" class="text-2xl font-extrabold text-teal-600">0 / 100</div>
-            </div>
-            <span id="verify-status-pill" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-200/80 text-slate-700">Unverified</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+        <!-- ==================== VIEW: LIFESTYLE & VERIFICATION ==================== -->
+        <section id="view-profile" class="app-view hidden max-w-xl mx-auto space-y-4 fade-in">
+          <!-- Verification Status -->
+          <div class="surface-card rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
               <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-xs font-extrabold t-main">1. Phone OTP</span>
-                  <span id="v-phone-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200/80 text-slate-600">Pending</span>
-                </div>
-                <p class="text-[11px] t-muted">Used securely for masked calls; never shown publicly.</p>
+                <div class="text-xs font-extrabold t-main">Trust &amp; KYC Badges</div>
+                <div class="text-[11px] t-muted trust-score-sync">Trust Score: 35/100</div>
               </div>
-              <button type="button" id="v-phone-btn" class="w-full py-2.5 rounded-xl bg-teal-600 text-white text-xs font-bold">Verify OTP</button>
+              <button type="button" id="prof-kyc-btn" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-[11px] font-extrabold">Verify ID</button>
             </div>
-
-            <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-xs font-extrabold t-main">2. Identity KYC</span>
-                  <span id="v-id-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200/80 text-slate-600">Pending</span>
-                </div>
-                <p class="text-[11px] t-muted">Aadhaar / PAN / Work ID check unlocks ID Verified badge.</p>
-              </div>
-              <button type="button" id="v-id-btn" class="w-full py-2.5 rounded-xl neu-pill text-teal-700 text-xs font-extrabold">Verify ID (Demo)</button>
-            </div>
-
-            <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-xs font-extrabold t-main">3. Property Proof</span>
-                  <span id="v-prop-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200/80 text-slate-600">Optional</span>
-                </div>
-                <p class="text-[11px] t-muted">Lease or utility bill unlocks Property Verified badge.</p>
-              </div>
-              <button type="button" id="v-prop-btn" class="w-full py-2.5 rounded-xl neu-pill t-main text-xs font-bold">Verify Lease (Demo)</button>
+            <div class="flex flex-wrap gap-2 text-[11px]">
+              <span id="badge-phone" class="px-2.5 py-1 rounded-full font-bold bg-emerald-500/15 text-emerald-700">Phone OTP ✓</span>
+              <span id="badge-id" class="px-2.5 py-1 rounded-full font-bold bg-slate-200 text-slate-600">Govt ID Pending</span>
+              <button type="button" id="prof-prop-btn" class="px-2.5 py-1 rounded-full font-bold bg-sky-500/15 text-sky-700">+ Verify Property</button>
             </div>
           </div>
-        </section>
 
-        <!-- ==================== VIEW: LIFESTYLE PREFERENCES ==================== -->
-        <section id="view-profile" class="app-view hidden max-w-2xl mx-auto fade-in">
-          <div class="glass-card rounded-2xl p-5 space-y-5">
+          <!-- Lifestyle Tuning -->
+          <div class="surface-card rounded-3xl p-5 space-y-4">
             <div>
-              <h2 class="text-base font-extrabold t-main">Lifestyle &amp; Budget Preferences</h2>
-              <p class="text-xs t-muted">Compatibility rings across Discover recalculate live as you change these options.</p>
+              <h3 class="text-sm font-extrabold t-main">Tune Your Vibe (Optional)</h3>
+              <p class="text-xs t-muted">So we don't match an early-morning gym bro with a 4 AM Valorant squad.</p>
             </div>
 
             <div>
-              <label for="u-name-input" class="block text-xs font-bold t-muted mb-1">Display Name</label>
-              <input id="u-name-input" type="text" value="Kiran Reddy" class="w-full px-3.5 py-2.5 rounded-xl t-input border text-xs font-bold" />
+              <div class="text-xs font-bold t-muted mb-1.5">Food</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-q="diet" data-val="Veg" class="q-opt py-2.5 rounded-2xl text-xs font-bold transition">Veg</button>
+                <button type="button" data-q="diet" data-val="Non-Veg" class="q-opt py-2.5 rounded-2xl text-xs font-bold transition">Non-Veg</button>
+                <button type="button" data-q="diet" data-val="Flexible" class="q-opt py-2.5 rounded-2xl text-xs font-bold transition">Flexible</button>
+              </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <div class="text-xs font-bold t-muted mb-1.5">Food Preference</div>
-                <div class="grid grid-cols-3 gap-2">
-                  <button type="button" data-q="diet" data-val="Veg" class="q-opt py-2.5 rounded-xl text-xs font-bold transition">Veg</button>
-                  <button type="button" data-q="diet" data-val="Non-Veg" class="q-opt py-2.5 rounded-xl text-xs font-bold transition">Non-Veg</button>
-                  <button type="button" data-q="diet" data-val="Flexible" class="q-opt py-2.5 rounded-xl text-xs font-bold transition">Flexible</button>
-                </div>
+            <div>
+              <div class="text-xs font-bold t-muted mb-1.5">Sleep Cycle</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-q="sleep" data-val="Early Sleeper" class="q-opt py-2.5 rounded-2xl text-xs font-bold transition">Early Bird</button>
+                <button type="button" data-q="sleep" data-val="Night Owl" class="q-opt py-2.5 rounded-2xl text-xs font-bold transition">Night Owl</button>
+                <button type="button" data-q="sleep" data-val="Flexible" class="q-opt py-2.5 rounded-2xl text-xs font-bold transition">Flexible</button>
               </div>
+            </div>
 
-              <div>
-                <div class="text-xs font-bold t-muted mb-1.5">Occupation</div>
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" data-q="role" data-val="Working Professional" class="q-opt py-2.5 rounded-xl text-xs font-bold transition">Working Pro</button>
-                  <button type="button" data-q="role" data-val="Student" class="q-opt py-2.5 rounded-xl text-xs font-bold transition">Student</button>
-                </div>
-              </div>
-
-              <div>
-                <div class="text-xs font-bold t-muted mb-1.5">Sleep Schedule</div>
-                <div class="grid grid-cols-3 gap-2">
-                  <button type="button" data-q="sleep" data-val="Early Sleeper" class="q-opt py-2.5 rounded-xl text-xs font-bold transition">Early Bird</button>
-                  <button type="button" data-q="sleep" data-val="Night Owl" class="q-opt py-2.5 rounded-xl text-xs font-bold transition">Night Owl</button>
-                  <button type="button" data-q="sleep" data-val="Flexible" class="q-opt py-2.5 rounded-xl text-xs font-bold transition">Flexible</button>
-                </div>
-              </div>
-
-              <div>
-                <div class="text-xs font-bold t-muted mb-1.5">Work / Study Mode</div>
-                <div class="grid grid-cols-3 gap-2">
-                  <button type="button" data-q="workMode" data-val="Office" class="q-opt py-2.5 rounded-xl text-xs font-bold transition">Office</button>
-                  <button type="button" data-q="workMode" data-val="WFH" class="q-opt py-2.5 rounded-xl text-xs font-bold transition">WFH</button>
-                  <button type="button" data-q="workMode" data-val="Hybrid" class="q-opt py-2.5 rounded-xl text-xs font-bold transition">Hybrid</button>
-                </div>
+            <div>
+              <div class="text-xs font-bold t-muted mb-1.5">Work / Study Mode</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-q="workMode" data-val="Office" class="q-opt py-2.5 rounded-2xl text-xs font-bold transition">Office</button>
+                <button type="button" data-q="workMode" data-val="WFH" class="q-opt py-2.5 rounded-2xl text-xs font-bold transition">WFH</button>
+                <button type="button" data-q="workMode" data-val="Hybrid" class="q-opt py-2.5 rounded-2xl text-xs font-bold transition">Hybrid</button>
               </div>
             </div>
 
@@ -800,62 +674,148 @@
               <input id="q-budget-slider" type="range" min="6000" max="25000" step="500" value="12000" class="w-full accent-teal-600" />
             </div>
 
-            <button type="button" id="q-save-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-xs font-extrabold shadow-md">
-              Save Preferences &amp; View Matches
+            <button type="button" id="q-save-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-xs font-extrabold shadow-md">
+              Save Vibe &amp; Recalculate Matches
             </button>
           </div>
         </section>
       </main>
 
-      <!-- MOBILE QUICK BOTTOM NAV (Hidden on desktop lg+) -->
-      <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 glass-header border-t border-slate-300/40 px-2 py-2 grid grid-cols-4 gap-1">
-        <button type="button" data-nav="discover" class="mob-tab flex flex-col items-center py-1 rounded-xl text-[10px] font-bold transition">
-          <i data-lucide="compass" class="w-4 h-4 mb-0.5"></i> Discover
+      <!-- ANDROID MATERIAL 3 BOTTOM NAV BAR (Mobile only) -->
+      <nav id="android-bottom-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-30 surface-bar border-t px-2 py-2 grid grid-cols-4 gap-1">
+        <button type="button" data-nav="discover" class="mob-tab flex flex-col items-center py-1 rounded-2xl text-[10px] font-bold transition">
+          <i data-lucide="compass" class="w-5 h-5 mb-0.5"></i> Discover
         </button>
-        <button type="button" data-nav="chat" class="mob-tab flex flex-col items-center py-1 rounded-xl text-[10px] font-bold transition">
-          <i data-lucide="message-circle" class="w-4 h-4 mb-0.5"></i> Chats
+        <button type="button" data-nav="chat" class="mob-tab flex flex-col items-center py-1 rounded-2xl text-[10px] font-bold transition relative">
+          <i data-lucide="message-circle" class="w-5 h-5 mb-0.5"></i> DMs
         </button>
-        <button type="button" data-nav="post" class="mob-tab flex flex-col items-center py-1 rounded-xl text-[10px] font-bold transition">
-          <i data-lucide="plus-circle" class="w-4 h-4 mb-0.5"></i> Post
+        <button type="button" data-nav="post" class="mob-tab flex flex-col items-center py-1 rounded-2xl text-[10px] font-bold transition">
+          <i data-lucide="plus-circle" class="w-5 h-5 mb-0.5"></i> Post
         </button>
-        <button type="button" data-nav="profile" class="mob-tab flex flex-col items-center py-1 rounded-xl text-[10px] font-bold transition">
-          <i data-lucide="sliders" class="w-4 h-4 mb-0.5"></i> Lifestyle
+        <button type="button" data-nav="profile" class="mob-tab flex flex-col items-center py-1 rounded-2xl text-[10px] font-bold transition">
+          <i data-lucide="user-check" class="w-5 h-5 mb-0.5"></i> Profile
         </button>
       </nav>
     </div>
   </div>
 
-  <!-- ==================== DETAIL MODAL ==================== -->
-  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-[4px] flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="glass-card w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[88vh] flex flex-col fade-in">
+  <!-- ==================== FILTER BOTTOM SHEET ==================== -->
+  <div id="filter-sheet" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="surface-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 sheet-up">
+      <div class="w-10 h-1 bg-slate-400/50 rounded-full mx-auto sm:hidden"></div>
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold t-main">Filter Flats</h3>
+        <button type="button" id="close-filter-btn" class="p-1 t-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label for="sf-furn" class="block font-bold t-muted mb-1">Furnishing</label>
+          <select id="sf-furn" class="w-full px-3 py-2.5 rounded-2xl t-input border font-semibold">
+            <option value="All">Any Furnishing</option>
+            <option value="Fully Furnished">Fully Furnished</option>
+            <option value="Semi-Furnished">Semi-Furnished</option>
+          </select>
+        </div>
+        <div>
+          <label for="sf-rooms" class="block font-bold t-muted mb-1">Rooms Vacant</label>
+          <select id="sf-rooms" class="w-full px-3 py-2.5 rounded-2xl t-input border font-semibold">
+            <option value="0">Any Vacancy</option>
+            <option value="1">1+ Room</option>
+            <option value="2">2+ Rooms</option>
+          </select>
+        </div>
+        <div>
+          <div class="flex justify-between font-bold t-muted mb-1">
+            <span>Max Monthly Rent</span>
+            <span id="sf-rent-val" class="text-teal-600 font-extrabold">₹25,000</span>
+          </div>
+          <input id="sf-rent" type="range" min="7000" max="25000" step="1000" value="25000" class="w-full accent-teal-600" />
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" id="sf-reset-btn" class="flex-1 py-3 rounded-2xl t-input border text-xs font-bold t-main">Reset</button>
+        <button type="button" id="sf-apply-btn" class="flex-1 py-3 rounded-2xl bg-teal-600 text-white text-xs font-extrabold">Apply Search</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLAT DETAIL SHEET ==================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="surface-card w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[88vh] flex flex-col sheet-up">
+      <div class="w-10 h-1 bg-slate-400/50 rounded-full mx-auto sm:hidden shrink-0"></div>
       <div class="flex items-start justify-between gap-2 shrink-0">
         <div>
           <div class="flex items-center gap-1.5 mb-1">
-            <span id="dm-match" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-700">95% Match</span>
-            <span id="dm-verified" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-700">Verified</span>
+            <span id="dt-match" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-700">95% Match</span>
+            <span id="dt-ver" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-700">Verified</span>
           </div>
-          <h3 id="dm-title" class="text-base font-extrabold t-main">Flat Title</h3>
-          <p id="dm-sub" class="text-xs t-muted">Location</p>
+          <h3 id="dt-title" class="text-base font-extrabold t-main">Flat Title</h3>
+          <p id="dt-sub" class="text-xs t-muted">Location</p>
         </div>
-        <button type="button" id="close-detail-modal" class="p-1.5 rounded-xl neu-pill t-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" id="close-detail-btn" class="p-1 t-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div id="dm-body" class="overflow-y-auto space-y-3.5 text-xs flex-1"></div>
-      <button type="button" id="dm-chat-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-xs font-extrabold flex items-center justify-center gap-2 shrink-0 shadow-md">
-        <i data-lucide="message-circle" class="w-4 h-4"></i> Start Private In-App Chat
+      <div id="dt-body" class="overflow-y-auto space-y-3.5 text-xs flex-1"></div>
+      <button type="button" id="dt-chat-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-teal-600 to-indigo-600 text-white text-xs font-extrabold flex items-center justify-center gap-2 shrink-0 shadow-md">
+        <i data-lucide="message-circle" class="w-4 h-4"></i> Slide Into DMs (Private Chat)
       </button>
     </div>
   </div>
 
+  <!-- ==================== LEGAL, PRIVACY & ANTI-MISUSE MODAL ==================== -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-[4px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="surface-card w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[88vh] flex flex-col sheet-up">
+      <div class="w-10 h-1 bg-slate-400/50 rounded-full mx-auto sm:hidden shrink-0"></div>
+      <div class="flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <i data-lucide="scale" class="w-5 h-5 text-teal-600"></i>
+          <h3 class="text-base font-extrabold t-main">Legal, Privacy &amp; Anti-Misuse</h3>
+        </div>
+        <button type="button" id="close-legal-btn" class="p-1 t-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl t-input border shrink-0">
+        <button type="button" data-legal-tab="safety" class="legal-tab py-2 rounded-xl text-[11px] font-extrabold transition">Anti-Misuse</button>
+        <button type="button" data-legal-tab="privacy" class="legal-tab py-2 rounded-xl text-[11px] font-extrabold transition">Privacy</button>
+        <button type="button" data-legal-tab="terms" class="legal-tab py-2 rounded-xl text-[11px] font-extrabold transition">Terms</button>
+      </div>
+
+      <div id="legal-content" class="overflow-y-auto space-y-3 text-xs t-main leading-relaxed flex-1 pr-1"></div>
+
+      <button type="button" id="legal-ack-btn" class="w-full py-3 rounded-2xl bg-teal-600 text-white text-xs font-extrabold shrink-0">
+        Got It — Keep It Safe
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== REPORT / BLOCK USER MODAL ==================== -->
+  <div id="report-modal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-[4px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="surface-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 sheet-up">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-rose-600 flex items-center gap-2">
+          <i data-lucide="shield-alert" class="w-5 h-5"></i> Report or Block User
+        </h3>
+        <button type="button" id="close-report-btn" class="p-1 t-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs t-muted">Zero tolerance for brokers, deposit scams, or creepy behavior. Select a reason to flag &amp; block this profile immediately:</p>
+      <div class="space-y-2">
+        <button type="button" data-report-reason="Suspected Broker / Fake Flatmate" class="w-full text-left px-4 py-3 rounded-2xl t-input border text-xs font-bold hover:border-rose-500 transition">Suspected Broker / Fake Flatmate</button>
+        <button type="button" data-report-reason="Asked for Advance Deposit Before Visit" class="w-full text-left px-4 py-3 rounded-2xl t-input border text-xs font-bold hover:border-rose-500 transition">Asked for Advance Deposit Before Visit</button>
+        <button type="button" data-report-reason="Harassment / Inappropriate Messages" class="w-full text-left px-4 py-3 rounded-2xl t-input border text-xs font-bold hover:border-rose-500 transition">Harassment / Inappropriate Messages</button>
+        <button type="button" data-report-reason="Pressured to Share Personal Phone Number" class="w-full text-left px-4 py-3 rounded-2xl t-input border text-xs font-bold hover:border-rose-500 transition">Pressured to Share Personal Phone Number</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== PLUS UPGRADE MODAL ==================== -->
-  <div id="plus-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-[4px] flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="glass-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 fade-in">
+  <div id="plus-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="surface-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 sheet-up">
       <div class="flex items-start justify-between">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-500">Freemium Upgrade</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-500">Still Cheaper Than 1 Broker Call</span>
           <h3 class="text-lg font-extrabold t-main">Roommate Match Plus</h3>
           <p id="pm-reason" class="text-xs t-muted mt-0.5">Unlock unlimited monthly searches &amp; advanced filters.</p>
         </div>
-        <button type="button" id="close-plus-modal" class="p-1.5 rounded-xl neu-pill t-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" id="close-plus-btn" class="p-1 t-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="rounded-2xl p-4 space-y-1.5 text-xs bg-teal-500/10 border border-teal-500/25 t-main">
         <div class="flex justify-between font-extrabold text-sm mb-2">
@@ -863,56 +823,78 @@
         </div>
         <div>&bull; Unlimited radius &amp; filter searches</div>
         <div>&bull; Verified-Only &amp; Exact Diet filters</div>
-        <div>&bull; Priority chat placement &amp; urgent alerts</div>
+        <div>&bull; Priority DM placement &amp; urgent alerts</div>
       </div>
-      <button type="button" id="pm-activate-btn" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-md transition">
+      <button type="button" id="pm-activate-btn" class="w-full py-3.5 rounded-2xl bg-amber-400 text-slate-950 text-xs font-extrabold shadow-md">
         Activate Plus (Demo Mode)
       </button>
     </div>
   </div>
 
-  <!-- ==================== MASKED CALL MODAL ==================== -->
-  <div id="call-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-slate-900 text-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-white/15 fade-in">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-teal-300 text-[11px] font-bold mb-5">
+  <!-- ==================== FULL-SCREEN MASKED CALL ==================== -->
+  <div id="call-modal" class="fixed inset-0 z-50 hidden bg-slate-950 text-white flex flex-col justify-between p-7 text-center">
+    <div class="pt-6">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-teal-300 text-[11px] font-bold">
         <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Number Masking Proxy Active
       </span>
-      <div class="relative w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+    </div>
+    <div>
+      <div class="relative w-24 h-24 mx-auto mb-5 flex items-center justify-center">
         <div class="absolute inset-0 rounded-full bg-teal-400/30 pulse-ring"></div>
-        <div id="call-avatar" class="relative w-20 h-20 rounded-full bg-gradient-to-br from-teal-500 to-indigo-600 text-white text-2xl font-extrabold flex items-center justify-center">AR</div>
+        <div id="call-avatar" class="relative w-24 h-24 rounded-full bg-gradient-to-br from-teal-500 to-indigo-600 text-white text-3xl font-extrabold flex items-center justify-center">AR</div>
       </div>
-      <h3 id="call-name" class="text-xl font-extrabold">Arjun Rao</h3>
+      <h3 id="call-name" class="text-2xl font-extrabold">Arjun Rao</h3>
       <p id="call-timer" class="text-xs text-teal-300 font-semibold mt-1">Connecting via Proxy...</p>
-
-      <div class="mt-5 bg-white/10 rounded-2xl p-3.5 text-left text-xs space-y-2 border border-white/10">
+      <div class="mt-6 max-w-xs mx-auto bg-white/10 rounded-2xl p-4 text-left text-xs space-y-2 border border-white/10">
         <div class="flex justify-between"><span class="text-slate-300">Your Number</span><span class="font-mono text-emerald-300">Hidden</span></div>
         <div class="flex justify-between"><span class="text-slate-300">Proxy Bridge</span><span class="font-mono text-white">+91 80-4567-8910</span></div>
         <div class="flex justify-between"><span class="text-slate-300">Roommate Number</span><span class="font-mono text-emerald-300">Hidden</span></div>
       </div>
-
-      <div class="flex items-center justify-center gap-5 mt-6">
-        <button type="button" id="call-mute-btn" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Mute">
-          <i data-lucide="mic" class="w-5 h-5"></i>
-        </button>
-        <button type="button" id="call-end-btn" class="w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-500 flex items-center justify-center shadow-lg transition" title="End Call">
-          <i data-lucide="phone-off" class="w-6 h-6"></i>
-        </button>
-      </div>
+    </div>
+    <div class="pb-6 flex items-center justify-center gap-6">
+      <button type="button" id="call-mute-btn" class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center transition" title="Mute">
+        <i data-lucide="mic" class="w-6 h-6"></i>
+      </button>
+      <button type="button" id="call-end-btn" class="w-16 h-16 rounded-full bg-rose-600 flex items-center justify-center shadow-lg active:scale-95 transition" title="End Call">
+        <i data-lucide="phone-off" class="w-7 h-7"></i>
+      </button>
     </div>
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-20 lg:bottom-6 right-4 left-4 sm:left-auto sm:w-auto z-50 hidden bg-slate-900/95 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold text-center">
+  <div id="toast" class="fixed bottom-20 lg:bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:w-auto z-50 hidden bg-slate-900/95 text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-semibold text-center">
     Updated
   </div>
 
   <script>
+    const LEGAL_DOCS = {
+      safety: `
+        <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25 font-semibold text-rose-700">
+          Zero-Tolerance Anti-Misuse Policy: Misusing this app for brokerage, fake listings, deposit fraud, stalking, or harassment results in an immediate permanent ban and potential legal reporting.
+        </div>
+        <p><strong>1. No Fake Flatmates or Brokers:</strong> Posing as a tenant to collect brokerage commissions is strictly prohibited.</p>
+        <p><strong>2. Deposit Safety Rule:</strong> Never transfer rent, token money, or security deposits before physically inspecting the flat, verifying the owner/lease, and signing a written agreement.</p>
+        <p><strong>3. Respectful Conduct:</strong> Keep conversations strictly about housing and roommate compatibility. Use the in-chat Flag button to instantly block and report unsafe behavior.</p>
+      `,
+      privacy: `
+        <p><strong>1. Phone Number Masking:</strong> Your personal phone number is encrypted at rest and never displayed to other users. Voice calls route through temporary virtual proxy numbers only after mutual Vibe OK confirmation.</p>
+        <p><strong>2. KYC Document Protection:</strong> Identity and property documents are used exclusively for one-time verification badges and are never shared with other users or third-party advertisers.</p>
+        <p><strong>3. Data Control:</strong> You may delete your account, chat history, and lifestyle profile at any time. Chat logs are retained only for safety dispute investigation when a user is reported.</p>
+      `,
+      terms: `
+        <p><strong>1. Platform Role:</strong> Roommate Match is a discovery and compatibility platform connecting verified individuals. We do not own, lease, or legally guarantee listed properties.</p>
+        <p><strong>2. User Responsibility:</strong> Users are solely responsible for verifying rental agreements, society rules, and landlord permissions before moving in or transferring funds.</p>
+        <p><strong>3. Account Enforcement:</strong> We reserve the right to suspend or permanently terminate accounts that violate verification rules, attempt off-platform scamming, or misuse user data under applicable Indian IT and cyber safety laws.</p>
+      `
+    };
+
     const state = {
       view: 'discover',
-      darkGlass: false,
+      darkMode: false,
       isPremium: false,
       freeSearchesLeft: 5,
       savedIds: new Set([1]),
+      mobileThreadOpen: false,
       user: {
         name: 'Kiran Reddy',
         phoneVerified: false,
@@ -951,8 +933,8 @@
           verifiedId: true,
           verifiedProperty: true,
           featured: true,
-          note: '1 flatmate relocated to Pune — immediate move-in to keep rent split even.',
-          roommate: { name: 'Arjun Rao', initials: 'AR', age: 26, diet: 'Veg', role: 'Working Professional', sleep: 'Early Sleeper', workMode: 'Hybrid', bio: 'Software engineer at Financial District. Clean common areas, weekend badminton.' }
+          note: 'Previous flatmate moved to Pune and left us paying for his empty room. Please rescue our bank accounts.',
+          roommate: { name: 'Arjun Rao', initials: 'AR', age: 26, diet: 'Veg', role: 'Working Professional', sleep: 'Early Sleeper', workMode: 'Hybrid', bio: 'Fixes production bugs by day, refuses to eat hostel upma by night. Clean kitchen guaranteed.' }
         },
         {
           id: 2,
@@ -966,8 +948,8 @@
           verifiedId: true,
           verifiedProperty: true,
           featured: false,
-          note: '2 km from HITEC City metro. High-speed fiber Wi-Fi installed.',
-          roommate: { name: 'Sneha Nair', initials: 'SN', age: 24, diet: 'Non-Veg', role: 'Working Professional', sleep: 'Night Owl', workMode: 'WFH', bio: 'Product designer working remotely. Quiet during work hours.' }
+          note: 'Zero landlord drama, zero 9 PM curfews, and fiber Wi-Fi that actually survives Zoom calls.',
+          roommate: { name: 'Sneha Nair', initials: 'SN', age: 24, diet: 'Non-Veg', role: 'Working Professional', sleep: 'Night Owl', workMode: 'WFH', bio: 'Remote product designer. Quiet during meetings, promises not to steal your midnight Maggi.' }
         },
         {
           id: 3,
@@ -981,8 +963,8 @@
           verifiedId: true,
           verifiedProperty: true,
           featured: true,
-          note: 'Gated community with gym & power backup. Great for students or IT pros.',
-          roommate: { name: 'Karthik Varma', initials: 'KV', age: 23, diet: 'Veg', role: 'Student', sleep: 'Early Sleeper', workMode: 'Office', bio: 'M.Tech scholar & intern. Peaceful, non-smoking flat with shared cook.' }
+          note: 'Gated society with gym (that we both will pretend to visit every Monday) & power backup.',
+          roommate: { name: 'Karthik Varma', initials: 'KV', age: 23, diet: 'Veg', role: 'Student', sleep: 'Early Sleeper', workMode: 'Office', bio: 'M.Tech scholar & intern. Peaceful, non-smoking flat with an actually good cook.' }
         },
         {
           id: 4,
@@ -996,42 +978,33 @@
           verifiedId: true,
           verifiedProperty: false,
           featured: false,
-          note: 'Walkable to IIIT junction & DLF. Better than paying ₹10k for a shared PG.',
-          roommate: { name: 'Rohan Mehta', initials: 'RM', age: 25, diet: 'Flexible', role: 'Working Professional', sleep: 'Flexible', workMode: 'Office', bio: 'Data analyst working 9–6 at office. Respectful of personal space.' }
-        },
-        {
-          id: 5,
-          title: 'Jubilee Enclave — Studio Share',
-          location: 'Jubilee Hills',
-          distanceKm: 5.2,
-          rent: 14500,
-          deposit: 25000,
-          furnishing: 'Fully Furnished',
-          roomsAvailable: 1,
-          verifiedId: true,
-          verifiedProperty: true,
-          featured: false,
-          note: 'Fully stocked kitchen, AC, washing machine, and covered parking.',
-          roommate: { name: 'Pranav Das', initials: 'PD', age: 27, diet: 'Non-Veg', role: 'Working Professional', sleep: 'Night Owl', workMode: 'Hybrid', bio: 'Consultant with hybrid schedule. Enjoys movies and coffee runs.' }
+          note: 'Cheaper than a 3-sharing PG where you hear your roommate snore in Dolby Atmos.',
+          roommate: { name: 'Rohan Mehta', initials: 'RM', age: 25, diet: 'Flexible', role: 'Working Professional', sleep: 'Flexible', workMode: 'Office', bio: 'Office 9–6 analyst. Chill, pays bills on time, respects personal space.' }
         }
       ],
       chats: {
         1: {
           vibeOk: false,
           messages: [
-            { sender: 'peer', text: 'Hey! Saw our high lifestyle match. Happy to answer any questions about the flat here!', time: '09:15' }
+            { sender: 'peer', text: 'Hey! Saw our vibe match. Tired of PG food too? 😂', time: '09:15', liked: false },
+            { sender: 'peer', text: 'The master bedroom is open from the 1st. Ask me anything here before we do a masked call!', time: '09:16', liked: false }
+          ]
+        },
+        2: {
+          vibeOk: false,
+          messages: [
+            { sender: 'peer', text: 'Hi! Saw you checked out Cyber Meadows. Fiber Wi-Fi is 300 Mbps if you WFH!', time: 'Yesterday', liked: false }
           ]
         }
       }
     };
 
     const VIEW_META = {
-      discover: ['Discover Flats', 'Hyderabad • Live Lifestyle Compatibility'],
-      saved: ['Saved Shortlist', 'Your Bookmarked Flats'],
-      chat: ['Matches & Masked Calls', 'Private In-App Communication'],
-      post: ['Post Vacant Room', 'Flatmate Replacement or Owner Listing'],
-      verify: ['Verification Center', '3-Layer Trust & Safety Badges'],
-      profile: ['Lifestyle Preferences', 'Tune Your Live Match Engine']
+      discover: ['Discover', 'Hyderabad • Survive rent without a PG'],
+      chat: ['Direct Messages', 'Instagram-style private vibe check'],
+      saved: ['Saved Shortlist', 'Flats you bookmarked'],
+      post: ['Post Vacant Room', 'Zero-broker roommate replacement'],
+      profile: ['Profile & Vibe', 'KYC Badges & Lifestyle Tuning']
     };
 
     function toast(msg) {
@@ -1039,7 +1012,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 2500);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
     function matchScore(item) {
@@ -1060,120 +1033,113 @@
 
       document.querySelectorAll('.user-avatar-sync').forEach(el => el.textContent = init);
       document.querySelectorAll('.user-name-sync').forEach(el => el.textContent = state.user.name);
-      document.querySelectorAll('.user-role-sync').forEach(el => el.textContent = state.user.role);
       document.querySelectorAll('.trust-score-sync').forEach(el => el.textContent = `Trust Score: ${sc}/100`);
       document.querySelectorAll('.saved-badge').forEach(el => el.textContent = state.savedIds.size);
-      document.querySelectorAll('.quota-sync').forEach(el => el.textContent = state.isPremium ? 'Unlimited' : `${state.freeSearchesLeft}/5 left`);
-      document.querySelectorAll('.plan-kicker-sync').forEach(el => el.textContent = state.isPremium ? 'Plus Active' : 'Free Plan');
-      document.querySelectorAll('.plus-btn-sync').forEach(el => el.textContent = state.isPremium ? 'Plus ✓' : 'Go Plus');
+      document.querySelectorAll('.quota-sync').forEach(el => el.textContent = state.isPremium ? '∞' : `${state.freeSearchesLeft}/5`);
       document.querySelectorAll('.plus-lock-icon').forEach(el => el.classList.toggle('hidden', state.isPremium));
-      document.querySelectorAll('.theme-state-sync').forEach(el => {
-        el.textContent = state.darkGlass ? 'ON' : 'OFF';
-        el.className = `theme-state-sync px-2 py-0.5 rounded-full text-[10px] font-extrabold ${state.darkGlass ? 'bg-teal-500 text-white' : 'bg-slate-200 text-slate-700'}`;
+      document.querySelectorAll('.theme-pill-sync').forEach(el => {
+        el.textContent = state.darkMode ? 'ON' : 'OFF';
+        el.className = `theme-pill-sync px-2 py-0.5 rounded-full text-[10px] font-extrabold ${state.darkMode ? 'bg-teal-500 text-white' : 'bg-slate-200 text-slate-700'}`;
       });
+      document.getElementById('badge-id').textContent = state.user.idVerified ? 'Govt ID Verified ✓' : 'Govt ID Pending';
+      document.getElementById('badge-id').className = `px-2.5 py-1 rounded-full font-bold ${state.user.idVerified ? 'bg-emerald-500/15 text-emerald-700' : 'bg-slate-200 text-slate-600'}`;
     }
 
-    function openMobileDrawer() {
-      const ov = document.getElementById('mobile-drawer-overlay');
+    function openDrawer() {
+      const ov = document.getElementById('side-drawer-overlay');
       document.body.style.overflow = 'hidden';
       ov.classList.remove('hidden');
       requestAnimationFrame(() => ov.classList.add('open'));
     }
 
-    function closeMobileDrawer() {
-      const ov = document.getElementById('mobile-drawer-overlay');
+    function closeDrawer() {
+      const ov = document.getElementById('side-drawer-overlay');
       ov.classList.remove('open');
-      setTimeout(() => {
-        ov.classList.add('hidden');
-        document.body.style.overflow = '';
-      }, 260);
+      setTimeout(() => { ov.classList.add('hidden'); document.body.style.overflow = ''; }, 240);
+    }
+
+    function openLegal(tab) {
+      document.getElementById('legal-modal').classList.remove('hidden');
+      setLegalTab(tab || 'safety');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setLegalTab(tab) {
+      document.querySelectorAll('.legal-tab').forEach(b => {
+        const active = b.dataset.legalTab === tab;
+        b.className = `legal-tab py-2 rounded-xl text-[11px] font-extrabold transition ${active ? 'bg-teal-600 text-white shadow-xs' : 't-muted'}`;
+      });
+      document.getElementById('legal-content').innerHTML = LEGAL_DOCS[tab] || LEGAL_DOCS.safety;
     }
 
     function navigate(view) {
       state.view = view;
       document.querySelectorAll('.app-view').forEach(v => v.classList.add('hidden'));
       document.getElementById(`view-${view}`).classList.remove('hidden');
-      document.getElementById('page-title').textContent = VIEW_META[view][0];
-      document.getElementById('page-subtitle').textContent = VIEW_META[view][1];
+      document.getElementById('top-title').textContent = VIEW_META[view][0];
+      document.getElementById('top-sub').textContent = VIEW_META[view][1];
 
       document.querySelectorAll('.side-link').forEach(b => {
         const active = b.dataset.nav === view;
-        b.className = `side-link w-full flex items-center ${b.dataset.nav === 'saved' ? 'justify-between' : 'gap-3'} px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${
-          active ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-sm' : 't-main hover:bg-teal-500/10'
+        b.className = `side-link w-full flex items-center ${b.dataset.nav === 'saved' || b.dataset.nav === 'chat' ? 'justify-between' : 'gap-3'} px-3.5 py-2.5 rounded-2xl text-xs font-bold transition ${
+          active ? 'bg-teal-600 text-white shadow-xs' : 't-main hover:bg-teal-500/10'
         }`;
       });
       document.querySelectorAll('.mob-tab').forEach(b => {
         const active = b.dataset.nav === view;
-        b.className = `mob-tab flex flex-col items-center py-1 rounded-xl text-[10px] font-bold transition ${
-          active ? 'text-teal-600 bg-teal-500/10' : 't-muted'
+        b.className = `mob-tab flex flex-col items-center py-1 rounded-2xl text-[10px] font-bold transition ${
+          active ? 'text-teal-600 bg-teal-500/12' : 't-muted'
         }`;
       });
 
       if (view === 'discover') renderListings();
       if (view === 'saved') renderSaved();
-      if (view === 'chat') renderChat();
-      if (view === 'verify') renderVerify();
+      if (view === 'chat') renderIGChat();
       if (view === 'profile') renderProfile();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (window.lucide) lucide.createIcons();
     }
 
-    function cardTemplate(item) {
+    function cardHTML(item) {
       const score = matchScore(item);
       const saved = state.savedIds.has(item.id);
-      const dashOffset = 100 - score;
       return `
-        <article class="glass-card rounded-2xl overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
-          <div>
-            <div class="px-4 pt-4 pb-2 flex items-start justify-between gap-2">
-              <div class="min-w-0 cursor-pointer flex-1" data-open-id="${item.id}">
-                <div class="flex items-center gap-1.5 flex-wrap mb-1.5">
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/15 text-teal-700 flex items-center gap-1">
-                    <i data-lucide="map-pin" class="w-2.5 h-2.5"></i> ${item.location} &bull; ${item.distanceKm} km
-                  </span>
+        <article class="surface-card rounded-3xl overflow-hidden flex flex-col justify-between transition active:scale-[0.99]">
+          <div class="p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1 cursor-pointer" data-open-id="${item.id}">
+                <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/15 text-teal-700">${item.location} &bull; ${item.distanceKm} km</span>
                   ${item.featured ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-700">Featured</span>' : ''}
                 </div>
                 <h3 class="font-extrabold text-sm t-main leading-snug">${item.title}</h3>
               </div>
-
               <div class="flex items-center gap-1.5 shrink-0">
-                <div class="relative w-11 h-11 flex items-center justify-center">
-                  <svg class="w-11 h-11 -rotate-90" viewBox="0 0 36 36">
-                    <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(148,163,184,0.25)" stroke-width="3"></circle>
-                    <circle cx="18" cy="18" r="15.5" fill="none" stroke="${score >= 85 ? '#10b981' : '#0d9488'}" stroke-width="3" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="${dashOffset}"></circle>
-                  </svg>
-                  <span class="absolute text-[10px] font-extrabold t-main">${score}%</span>
-                </div>
-                <button type="button" data-save-id="${item.id}" class="w-8 h-8 rounded-xl neu-pill flex items-center justify-center ${saved ? 'text-indigo-600' : 't-muted'}" aria-label="Save flat">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${score >= 85 ? 'bg-emerald-500/20 text-emerald-700' : 'bg-teal-500/15 text-teal-700'}">${score}%</span>
+                <button type="button" data-save-id="${item.id}" class="w-8 h-8 rounded-full t-input border flex items-center justify-center ${saved ? 'text-indigo-600' : 't-muted'}" aria-label="Save">
                   <i data-lucide="bookmark" class="w-4 h-4 ${saved ? 'fill-current' : ''}"></i>
                 </button>
               </div>
             </div>
 
-            <div class="px-4 pb-3 space-y-3 cursor-pointer" data-open-id="${item.id}">
-              <div class="flex flex-wrap gap-1.5">
-                ${item.verifiedId ? '<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-500/15 text-emerald-700">ID Verified</span>' : ''}
-                ${item.verifiedProperty ? '<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-sky-500/15 text-sky-700">Property Verified</span>' : ''}
-                <span class="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-slate-500/10 t-muted">${item.furnishing}</span>
-              </div>
+            <p class="text-[11px] t-muted italic leading-relaxed cursor-pointer" data-open-id="${item.id}">"${item.note}"</p>
 
-              <div class="grid grid-cols-3 gap-2 rounded-xl t-input border p-2.5 text-center">
-                <div><div class="text-[10px] t-muted">Rent/mo</div><div class="text-xs font-extrabold t-main">₹${item.rent.toLocaleString('en-IN')}</div></div>
-                <div><div class="text-[10px] t-muted">Deposit</div><div class="text-xs font-bold t-main">₹${Math.round(item.deposit/1000)}k</div></div>
-                <div><div class="text-[10px] t-muted">Vacant</div><div class="text-xs font-extrabold text-teal-600">${item.roomsAvailable} Room${item.roomsAvailable > 1 ? 's' : ''}</div></div>
-              </div>
+            <div class="grid grid-cols-3 gap-2 rounded-2xl t-input border p-2.5 text-center cursor-pointer" data-open-id="${item.id}">
+              <div><div class="text-[10px] t-muted">Rent</div><div class="text-xs font-extrabold t-main">₹${item.rent.toLocaleString('en-IN')}</div></div>
+              <div><div class="text-[10px] t-muted">Deposit</div><div class="text-xs font-bold t-main">₹${Math.round(item.deposit/1000)}k</div></div>
+              <div><div class="text-[10px] t-muted">Vacant</div><div class="text-xs font-extrabold text-teal-600">${item.roomsAvailable} Room${item.roomsAvailable > 1 ? 's' : ''}</div></div>
             </div>
           </div>
 
-          <div class="px-4 py-3 border-t border-slate-300/25 flex items-center justify-between gap-2 cursor-pointer" data-open-id="${item.id}">
+          <div class="px-4 py-3 border-t border-slate-300/20 flex items-center justify-between gap-2 cursor-pointer" data-open-id="${item.id}">
             <div class="flex items-center gap-2 min-w-0">
-              <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-teal-600 to-indigo-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0">${item.roommate.initials}</div>
+              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-teal-600 to-indigo-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0">${item.roommate.initials}</div>
               <div class="min-w-0">
-                <div class="text-xs font-bold t-main truncate">${item.roommate.name}, ${item.roommate.age}</div>
-                <div class="text-[10px] t-muted truncate">${item.roommate.diet} &bull; ${item.roommate.sleep}</div>
+                <div class="text-xs font-bold t-main truncate flex items-center gap-1">${item.roommate.name}, ${item.roommate.age} <i data-lucide="badge-check" class="w-3.5 h-3.5 text-sky-500"></i></div>
+                <div class="text-[10px] t-muted truncate">${item.roommate.diet} &bull; ${item.roommate.sleep} &bull; ${item.furnishing}</div>
               </div>
             </div>
-            <span class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-[11px] font-bold shrink-0">Vibe Check</span>
+            <span class="px-3 py-1.5 rounded-full bg-teal-600 text-white text-[11px] font-extrabold shrink-0">DM</span>
           </div>
         </article>
       `;
@@ -1195,12 +1161,12 @@
     }
 
     function renderListings() {
-      document.getElementById('chip-verified').className = `px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1 transition ${
-        state.filters.verifiedOnly ? 'bg-teal-600 text-white' : 'neu-pill t-main'
-      }`;
-      document.getElementById('chip-diet').className = `px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1 transition ${
-        state.filters.exactDietOnly ? 'bg-teal-600 text-white' : 'neu-pill t-main'
-      }`;
+      document.querySelectorAll('.sort-chip').forEach(btn => {
+        const active = btn.dataset.sort === state.filters.sort;
+        btn.className = `sort-chip shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold transition ${active ? 'bg-teal-600 text-white shadow-xs' : 'surface-card t-main'}`;
+      });
+      document.getElementById('chip-verified').className = `shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1 ${state.filters.verifiedOnly ? 'bg-teal-600 text-white' : 'surface-card t-main'}`;
+      document.getElementById('chip-diet').className = `shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1 ${state.filters.exactDietOnly ? 'bg-teal-600 text-white' : 'surface-card t-main'}`;
 
       let list = state.listings.map(i => ({ ...i, score: matchScore(i) }));
       if (state.filters.location !== 'All') list = list.filter(i => i.location === state.filters.location);
@@ -1217,10 +1183,10 @@
       document.getElementById('results-count').textContent = list.length;
       const grid = document.getElementById('listings-grid');
       if (!list.length) {
-        grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-10 text-center text-xs t-muted">No flats match these filters. Try resetting or adjusting your criteria.</div>`;
+        grid.innerHTML = `<div class="col-span-full surface-card rounded-3xl p-8 text-center text-xs t-muted">Even Hogwarts doesn't have a flat matching those exact filters. Try resetting!</div>`;
         return;
       }
-      grid.innerHTML = list.map(cardTemplate).join('');
+      grid.innerHTML = list.map(cardHTML).join('');
       wireCards(grid);
       if (window.lucide) lucide.createIcons();
     }
@@ -1229,10 +1195,10 @@
       const grid = document.getElementById('saved-grid');
       const saved = state.listings.filter(i => state.savedIds.has(i.id));
       if (!saved.length) {
-        grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-10 text-center text-xs t-muted">No saved flats yet. Bookmark any listing in Discover!</div>`;
+        grid.innerHTML = `<div class="col-span-full surface-card rounded-3xl p-8 text-center text-xs t-muted">No saved flats yet. Bookmark a listing in Discover!</div>`;
         return;
       }
-      grid.innerHTML = saved.map(cardTemplate).join('');
+      grid.innerHTML = saved.map(cardHTML).join('');
       wireCards(grid);
       if (window.lucide) lucide.createIcons();
     }
@@ -1241,237 +1207,397 @@
       const item = state.listings.find(i => i.id === id);
       if (!item) return;
       state.selectedId = id;
-      document.getElementById('dm-match').textContent = `${matchScore(item)}% Vibe Match`;
-      document.getElementById('dm-verified').textContent = item.verifiedProperty ? 'ID + Property Verified' : 'ID Verified';
-      document.getElementById('dm-title').textContent = item.title;
-      document.getElementById('dm-sub').textContent = `${item.location} • ${item.distanceKm} km • ${item.furnishing}`;
-      const rows = [
-        ['Food', state.user.diet, item.roommate.diet],
-        ['Sleep', state.user.sleep, item.roommate.sleep],
-        ['Work', state.user.workMode, item.roommate.workMode],
-        ['Rent', `≤ ₹${state.user.budget.toLocaleString('en-IN')}`, `₹${item.rent.toLocaleString('en-IN')}`]
-      ];
-      document.getElementById('dm-body').innerHTML = `
-        <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 t-main">${item.note}</div>
+      document.getElementById('dt-match').textContent = `${matchScore(item)}% Vibe Match`;
+      document.getElementById('dt-ver').textContent = item.verifiedProperty ? 'ID + Property Verified' : 'ID Verified';
+      document.getElementById('dt-title').textContent = item.title;
+      document.getElementById('dt-sub').textContent = `${item.location} • ${item.distanceKm} km • ${item.furnishing}`;
+      document.getElementById('dt-body').innerHTML = `
+        <div class="p-3 rounded-2xl bg-amber-500/15 border border-amber-500/30 t-main italic">"${item.note}"</div>
         <div class="flex items-start gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-indigo-600 text-white font-bold flex items-center justify-center shrink-0">${item.roommate.initials}</div>
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-teal-600 to-indigo-600 text-white font-bold flex items-center justify-center shrink-0">${item.roommate.initials}</div>
           <div><div class="font-bold t-main">${item.roommate.name}, ${item.roommate.age}</div><p class="t-muted mt-0.5">${item.roommate.bio}</p></div>
         </div>
-        <table class="w-full rounded-xl overflow-hidden text-xs t-input border">
-          <thead class="bg-teal-600/10 t-main"><tr><th class="p-2 text-left">Factor</th><th class="p-2 text-left">You</th><th class="p-2 text-left">${item.roommate.name}</th></tr></thead>
-          <tbody class="divide-y divide-slate-400/20">${rows.map(([a,b,c]) => `<tr><td class="p-2 font-bold t-main">${a}</td><td class="p-2 t-muted">${b}</td><td class="p-2 font-bold text-teal-600">${c}</td></tr>`).join('')}</tbody>
-        </table>
+        <div class="grid grid-cols-2 gap-2 text-[11px]">
+          <div class="p-2.5 rounded-xl t-input border"><span class="t-muted">Diet:</span> <strong class="t-main">${item.roommate.diet}</strong></div>
+          <div class="p-2.5 rounded-xl t-input border"><span class="t-muted">Sleep:</span> <strong class="t-main">${item.roommate.sleep}</strong></div>
+          <div class="p-2.5 rounded-xl t-input border"><span class="t-muted">Work:</span> <strong class="t-main">${item.roommate.workMode}</strong></div>
+          <div class="p-2.5 rounded-xl t-input border"><span class="t-muted">Rent:</span> <strong class="text-teal-600">₹${item.rent.toLocaleString('en-IN')}/mo</strong></div>
+        </div>
       `;
       document.getElementById('detail-modal').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
     }
 
+    // ==================== INSTAGRAM-STYLE DM ENGINE ====================
     function ensureChat(id) {
       if (!state.chats[id]) {
         const item = state.listings.find(l => l.id === id);
         state.chats[id] = {
           vibeOk: false,
-          messages: [{ sender: 'peer', text: `Hi ${state.user.name}! Thanks for matching on ${item.title}. Let's vibe check here first!`, time: 'Now' }]
+          messages: [{ sender: 'peer', text: `Hey ${state.user.name}! Saw you checked out ${item.title}. Ready to escape PG life?`, time: 'Now', liked: false }]
         };
       }
     }
 
-    function renderChat() {
+    function syncMobileChatPanes() {
+      const inbox = document.getElementById('ig-inbox-pane');
+      const thread = document.getElementById('ig-thread-pane');
+      if (state.mobileThreadOpen) {
+        inbox.classList.add('hidden', 'lg:block');
+        thread.classList.remove('hidden');
+        thread.classList.add('flex');
+      } else {
+        inbox.classList.remove('hidden');
+        thread.classList.add('hidden', 'lg:flex');
+      }
+    }
+
+    function renderIGChat() {
+      syncMobileChatPanes();
       const ids = Object.keys(state.chats).map(Number);
-      const list = document.getElementById('chat-list');
+
+      // Stories / Active Matches Strip
+      const stories = document.getElementById('ig-stories-row');
+      stories.innerHTML = ids.map(id => {
+        const item = state.listings.find(l => l.id === id);
+        if (!item) return '';
+        return `
+          <button type="button" data-open-thread="${id}" class="flex flex-col items-center gap-1 shrink-0">
+            <div class="relative">
+              <div class="ig-ring rounded-full">
+                <div class="w-12 h-12 rounded-full bg-slate-900 text-white font-extrabold text-xs flex items-center justify-center">${item.roommate.initials}</div>
+              </div>
+              <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white"></span>
+            </div>
+            <span class="text-[10px] font-bold t-main">${item.roommate.name.split(' ')[0]}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Inbox List
+      const list = document.getElementById('ig-thread-list');
       list.innerHTML = ids.map(id => {
         const item = state.listings.find(l => l.id === id);
         if (!item) return '';
+        const c = state.chats[id];
+        const last = c.messages[c.messages.length - 1];
         const active = id === state.activeChatId;
-        return `<button type="button" data-cid="${id}" class="shrink-0 lg:w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-2.5 transition ${
-          active ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-xs' : 'neu-pill t-main'
-        }">
-          <div class="w-8 h-8 rounded-lg bg-white/20 font-bold text-xs flex items-center justify-center shrink-0">${item.roommate.initials}</div>
-          <div class="min-w-0">
-            <div class="text-xs font-bold truncate">${item.roommate.name}</div>
-            <div class="text-[10px] opacity-80 truncate">${item.location} &bull; ${matchScore(item)}%</div>
-          </div>
-        </button>`;
+        return `
+          <button type="button" data-open-thread="${id}" class="w-full text-left px-4 py-3 flex items-center gap-3 transition ${active ? 'bg-teal-500/10' : 'hover:bg-slate-500/5'}">
+            <div class="relative shrink-0">
+              <div class="w-11 h-11 rounded-full bg-gradient-to-br from-teal-600 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center">${item.roommate.initials}</div>
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white"></span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold t-main truncate">${item.roommate.name}</span>
+                <span class="text-[10px] font-bold text-teal-600">${matchScore(item)}%</span>
+              </div>
+              <div class="text-[11px] t-muted truncate mt-0.5">${last?.text || ''}</div>
+            </div>
+          </button>
+        `;
       }).join('');
-      list.querySelectorAll('[data-cid]').forEach(b => b.addEventListener('click', () => { state.activeChatId = Number(b.dataset.cid); renderChat(); }));
 
-      const activeItem = state.listings.find(l => l.id === state.activeChatId) || state.listings[0];
-      ensureChat(activeItem.id);
-      const c = state.chats[activeItem.id];
+      document.querySelectorAll('[data-open-thread]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeChatId = Number(btn.dataset.openThread);
+          state.mobileThreadOpen = true;
+          renderIGChat();
+        });
+      });
 
-      document.getElementById('chat-avatar').textContent = activeItem.roommate.initials;
-      document.getElementById('chat-name').textContent = activeItem.roommate.name;
-      document.getElementById('chat-sub').textContent = `${activeItem.title} • ${matchScore(activeItem)}% Match`;
+      // Active Thread
+      const item = state.listings.find(l => l.id === state.activeChatId) || state.listings[0];
+      ensureChat(item.id);
+      const c = state.chats[item.id];
 
-      const vibeBtn = document.getElementById('vibe-btn');
-      const callBtn = document.getElementById('masked-call-btn');
+      document.getElementById('dm-avatar').textContent = item.roommate.initials;
+      document.getElementById('dm-name').textContent = item.roommate.name;
+      document.getElementById('dm-status').textContent = `Active now • ${item.location} • ${matchScore(item)}% Match`;
+
+      const vibeBtn = document.getElementById('dm-vibe-btn');
+      const callBtn = document.getElementById('dm-call-btn');
       if (c.vibeOk) {
         vibeBtn.textContent = 'Vibe OK ✓';
-        vibeBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-700 border border-emerald-400/50';
-        callBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-teal-600 to-emerald-600 text-white flex items-center gap-1.5 shadow-sm';
+        vibeBtn.className = 'px-2.5 py-1.5 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-700 border border-emerald-400/50';
+        callBtn.className = 'w-9 h-9 rounded-full bg-gradient-to-r from-teal-600 to-indigo-600 text-white flex items-center justify-center shadow-sm';
       } else {
-        vibeBtn.textContent = 'Confirm Vibe OK';
-        vibeBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold border border-teal-500 text-teal-600';
-        callBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200/80 text-slate-500 flex items-center gap-1.5';
+        vibeBtn.textContent = 'Vibe OK?';
+        vibeBtn.className = 'px-2.5 py-1.5 rounded-full text-[11px] font-extrabold border border-teal-500 text-teal-600';
+        callBtn.className = 'w-9 h-9 rounded-full bg-slate-200/80 text-slate-500 flex items-center justify-center';
       }
 
-      const feed = document.getElementById('chat-messages');
-      feed.innerHTML = c.messages.map(m => `
-        <div class="flex ${m.sender === 'me' ? 'justify-end' : 'justify-start'}">
-          <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${
-            m.sender === 'me' ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white rounded-br-sm' : 't-input border rounded-bl-sm'
-          }">${m.text}<div class="text-[9px] mt-1 ${m.sender === 'me' ? 'text-teal-100 text-right' : 't-muted'}">${m.time}</div></div>
+      const feed = document.getElementById('dm-messages');
+      feed.innerHTML = c.messages.map((m, idx) => `
+        <div class="flex flex-col ${m.sender === 'me' ? 'items-end' : 'items-start'}">
+          <div data-like-idx="${idx}" class="relative max-w-[82%] px-3.5 py-2.5 rounded-3xl text-xs leading-relaxed cursor-pointer select-none ${
+            m.sender === 'me'
+              ? 'bg-gradient-to-r from-teal-600 to-indigo-600 text-white rounded-br-md'
+              : 't-input border rounded-bl-md'
+          }">
+            ${m.text}
+            ${m.liked ? '<span class="absolute -bottom-2 right-2 text-xs bg-white rounded-full px-1 shadow-sm">❤️</span>' : ''}
+          </div>
+          <span class="text-[9px] t-muted mt-1 px-1">${m.time} ${m.sender === 'me' ? '• Seen' : ''}</span>
         </div>
       `).join('');
+
+      feed.querySelectorAll('[data-like-idx]').forEach(bubble => {
+        bubble.addEventListener('dblclick', () => {
+          const i = Number(bubble.dataset.likeIdx);
+          c.messages[i].liked = !c.messages[i].liked;
+          renderIGChat();
+        });
+      });
+
       feed.scrollTop = feed.scrollHeight;
       if (window.lucide) lucide.createIcons();
     }
 
-    function sendMsg(raw) {
+    function sendDM(raw) {
       const txt = raw.trim();
       if (!txt) return;
-      const safe = txt.replace(/\b\d{10}\b/g, '[Number Hidden — Use Masked Call]');
+      const safe = txt.replace(/\b\d{10}\b/g, '[Number Auto-Masked — Use Proxy Call]');
       const c = state.chats[state.activeChatId];
-      c.messages.push({ sender: 'me', text: safe, time: 'Now' });
-      renderChat();
-      setTimeout(() => {
-        c.messages.push({ sender: 'peer', text: 'Sounds great! Click "Confirm Vibe OK" above to unlock our masked proxy call.', time: 'Now' });
-        if (state.view === 'chat') renderChat();
-      }, 600);
-    }
+      c.messages.push({ sender: 'me', text: safe, time: 'Just now', liked: false });
+      renderIGChat();
 
-    function renderVerify() {
-      const sc = (state.user.phoneVerified ? 35 : 0) + (state.user.idVerified ? 45 : 0) + (state.user.propVerified ? 20 : 0);
-      document.getElementById('verify-score-big').textContent = `${sc} / 100`;
-      const p = document.getElementById('verify-status-pill');
-      p.textContent = sc >= 80 ? 'Verified Profile' : sc > 0 ? 'In Progress' : 'Unverified';
-      p.className = `px-3 py-1.5 rounded-full text-xs font-bold ${sc >= 80 ? 'bg-emerald-500/20 text-emerald-700' : sc > 0 ? 'bg-amber-500/20 text-amber-700' : 'bg-slate-200/80 text-slate-600'}`;
-      syncUI();
+      const typing = document.getElementById('dm-typing');
+      typing.classList.remove('hidden');
+      setTimeout(() => {
+        typing.classList.add('hidden');
+        c.messages.push({
+          sender: 'peer',
+          text: 'Haha fair! Electricity + Wi-Fi is ~₹1,100 each. Tap "Vibe OK?" at the top if you want to jump on a quick masked call.',
+          time: 'Just now',
+          liked: false
+        });
+        if (state.view === 'chat') renderIGChat();
+      }, 900);
     }
 
     function renderProfile() {
-      document.getElementById('u-name-input').value = state.user.name;
       document.querySelectorAll('.q-opt').forEach(btn => {
         const sel = state.user[btn.dataset.q] === btn.dataset.val;
-        btn.className = `q-opt py-2.5 rounded-xl text-xs font-bold transition ${
-          sel ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-sm' : 'neu-pill t-main'
-        }`;
+        btn.className = `q-opt py-2.5 rounded-2xl text-xs font-bold transition ${sel ? 'bg-teal-600 text-white shadow-xs' : 't-input border t-main'}`;
       });
       document.getElementById('q-budget-slider').value = state.user.budget;
       document.getElementById('q-budget-val').textContent = `₹${state.user.budget.toLocaleString('en-IN')} / mo`;
     }
 
-    function openPlus(reason) {
-      document.getElementById('pm-reason').textContent = reason || 'Unlock unlimited monthly searches & advanced filters.';
-      document.getElementById('plus-modal').classList.remove('hidden');
-      if (window.lucide) lucide.createIcons();
+    function useFreeSearch() {
+      if (state.isPremium) return true;
+      if (state.freeSearchesLeft <= 0) {
+        document.getElementById('pm-reason').textContent = '5 free searches used. Even a broker charges 1 month rent—Plus is ₹299.';
+        document.getElementById('plus-modal').classList.remove('hidden');
+        return false;
+      }
+      state.freeSearchesLeft -= 1;
+      syncUI();
+      toast(`Search applied (${state.freeSearchesLeft} free left)`);
+      return true;
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Mobile drawer
-      document.getElementById('open-mobile-drawer').addEventListener('click', openMobileDrawer);
-      document.getElementById('close-mobile-drawer').addEventListener('click', closeMobileDrawer);
-      document.getElementById('mobile-drawer-overlay').addEventListener('click', (e) => {
-        if (e.target.id === 'mobile-drawer-overlay') closeMobileDrawer();
+      if (window.lucide) lucide.createIcons();
+
+      // 1. Android Launch Splash -> Direct Login/Register
+      setTimeout(() => {
+        const sp = document.getElementById('android-splash');
+        sp.style.opacity = '0';
+        setTimeout(() => {
+          sp.classList.add('hidden');
+          document.getElementById('auth-screen').classList.remove('hidden');
+          if (window.lucide) lucide.createIcons();
+        }, 280);
+      }, 950);
+
+      // 2. Auth Tab Switch
+      function setAuthMode(mode) {
+        const isLogin = mode === 'login';
+        document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+        document.getElementById('register-form').classList.toggle('hidden', isLogin);
+        document.getElementById('auth-tab-login').className = isLogin ? 'py-2.5 rounded-xl text-xs font-extrabold bg-teal-600 text-white shadow-xs transition' : 'py-2.5 rounded-xl text-xs font-extrabold t-muted transition';
+        document.getElementById('auth-tab-register').className = !isLogin ? 'py-2.5 rounded-xl text-xs font-extrabold bg-teal-600 text-white shadow-xs transition' : 'py-2.5 rounded-xl text-xs font-extrabold t-muted transition';
+        document.getElementById('auth-sarcastic-line').textContent = isLogin
+          ? 'Back again? Tired of your PG\'s "special" watery Sunday dal?'
+          : 'No 20-question interrogation here. Just verify you\'re human, not a broker.';
+      }
+      document.getElementById('auth-tab-login').addEventListener('click', () => setAuthMode('login'));
+      document.getElementById('auth-tab-register').addEventListener('click', () => setAuthMode('register'));
+
+      document.getElementById('login-send-otp').addEventListener('click', () => {
+        document.getElementById('login-otp').value = '4829';
+        toast('OTP 4829 sent! (Demo)');
       });
 
-      // Navigation triggers
+      function enterApp(msg) {
+        document.getElementById('auth-screen').classList.add('hidden');
+        document.getElementById('app-workspace').classList.remove('hidden');
+        syncUI();
+        navigate('discover');
+        toast(msg);
+      }
+
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!document.getElementById('login-legal-check').checked) {
+          toast('Please accept the Terms, Privacy & Anti-Misuse rules first.');
+          return;
+        }
+        state.user.phoneVerified = true;
+        enterApp(`Welcome back, ${state.user.name}!`);
+      });
+
+      document.getElementById('reg-otp-btn').addEventListener('click', () => {
+        state.user.phoneVerified = true;
+        document.getElementById('reg-otp-status').innerHTML = '<span class="text-emerald-600 font-bold">Phone OTP Verified ✓</span>';
+        toast('Phone verified via OTP!');
+      });
+
+      document.getElementById('reg-kyc-btn').addEventListener('click', () => {
+        state.user.idVerified = true;
+        document.getElementById('reg-kyc-status').innerHTML = '<span class="text-emerald-600 font-bold">KYC Verified ✓ — Not a broker!</span>';
+        toast('Identity KYC verified!');
+      });
+
+      document.getElementById('register-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!document.getElementById('reg-legal-check').checked) {
+          toast('Please accept the Legal & Anti-Misuse Policy to register.');
+          return;
+        }
+        state.user.name = document.getElementById('reg-name').value.trim() || 'Kiran Reddy';
+        state.user.phoneVerified = true;
+        enterApp(`Verified & ready! Welcome, ${state.user.name}.`);
+      });
+
+      // 3. Drawer & Navigation
+      document.getElementById('open-drawer-btn').addEventListener('click', openDrawer);
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+      document.getElementById('side-drawer-overlay').addEventListener('click', (e) => { if (e.target.id === 'side-drawer-overlay') closeDrawer(); });
+
       document.querySelectorAll('[data-nav]').forEach(btn => {
         btn.addEventListener('click', () => {
-          closeMobileDrawer();
+          closeDrawer();
+          if (btn.dataset.nav === 'chat') state.mobileThreadOpen = false;
           navigate(btn.dataset.nav);
         });
       });
 
-      // Theme toggle
-      document.querySelectorAll('.theme-toggle-trigger').forEach(btn => {
+      document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.darkGlass = !state.darkGlass;
-          document.body.classList.toggle('dark-glass', state.darkGlass);
+          state.darkMode = !state.darkMode;
+          document.body.classList.toggle('dark-mode', state.darkMode);
           syncUI();
-          toast(state.darkGlass ? 'Dark Glass mode enabled' : 'Light Glass mode enabled');
         });
       });
 
-      // Plus triggers
-      document.querySelectorAll('.open-plus-trigger').forEach(btn => {
-        btn.addEventListener('click', () => { closeMobileDrawer(); openPlus(); });
-      });
-      document.getElementById('close-plus-modal').addEventListener('click', () => document.getElementById('plus-modal').classList.add('hidden'));
-      document.getElementById('pm-activate-btn').addEventListener('click', () => {
-        state.isPremium = true;
-        syncUI();
-        document.getElementById('plus-modal').classList.add('hidden');
-        renderListings();
-        toast('Roommate Match Plus activated!');
+      document.querySelectorAll('.logout-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          closeDrawer();
+          document.getElementById('app-workspace').classList.add('hidden');
+          document.getElementById('auth-screen').classList.remove('hidden');
+          toast('Signed out safely.');
+        });
       });
 
-      // Search & Filters
-      document.getElementById('f-max-rent').addEventListener('input', (e) => {
-        state.filters.maxRent = Number(e.target.value);
-        document.getElementById('f-max-rent-val').textContent = `₹${Math.round(state.filters.maxRent / 1000)}k`;
+      // 4. Legal & Report Modals
+      document.querySelectorAll('[data-open-legal]').forEach(btn => {
+        btn.addEventListener('click', () => { closeDrawer(); openLegal(btn.dataset.openLegal); });
+      });
+      document.querySelectorAll('.legal-tab').forEach(btn => {
+        btn.addEventListener('click', () => setLegalTab(btn.dataset.legalTab));
+      });
+      document.getElementById('close-legal-btn').addEventListener('click', () => document.getElementById('legal-modal').classList.add('hidden'));
+      document.getElementById('legal-ack-btn').addEventListener('click', () => document.getElementById('legal-modal').classList.add('hidden'));
+
+      document.getElementById('dm-report-btn').addEventListener('click', () => document.getElementById('report-modal').classList.remove('hidden'));
+      document.getElementById('close-report-btn').addEventListener('click', () => document.getElementById('report-modal').classList.add('hidden'));
+      document.querySelectorAll('[data-report-reason]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('report-modal').classList.add('hidden');
+          toast(`Reported ("${btn.dataset.reportReason}") & blocked. Safety team notified.`);
+        });
+      });
+
+      // 5. Discover & Filters
+      document.getElementById('f-location').addEventListener('change', (e) => {
+        if (!useFreeSearch()) { e.target.value = state.filters.location; return; }
+        state.filters.location = e.target.value;
         renderListings();
       });
-      document.getElementById('apply-search-btn').addEventListener('click', () => {
-        if (!state.isPremium && state.freeSearchesLeft <= 0) {
-          openPlus('You used all 5 free monthly searches. Upgrade to Plus for unlimited searches.');
-          return;
-        }
-        if (!state.isPremium) { state.freeSearchesLeft -= 1; syncUI(); }
-        state.filters.location = document.getElementById('f-location').value;
-        state.filters.sort = document.getElementById('f-sort').value;
-        state.filters.furnishing = document.getElementById('f-furnishing').value;
-        state.filters.minRooms = Number(document.getElementById('f-rooms').value);
-        renderListings();
-        toast(state.isPremium ? 'Search updated (Unlimited)' : `Search applied (${state.freeSearchesLeft} free left)`);
-      });
-      document.getElementById('reset-search-btn').addEventListener('click', () => {
-        state.filters = { location: 'All', sort: 'match', furnishing: 'All', minRooms: 0, maxRent: 25000, verifiedOnly: false, exactDietOnly: false };
-        document.getElementById('f-location').value = 'All';
-        document.getElementById('f-sort').value = 'match';
-        document.getElementById('f-furnishing').value = 'All';
-        document.getElementById('f-rooms').value = '0';
-        document.getElementById('f-max-rent').value = 25000;
-        document.getElementById('f-max-rent-val').textContent = '₹25k';
-        renderListings();
+      document.querySelectorAll('.sort-chip').forEach(btn => {
+        btn.addEventListener('click', () => { state.filters.sort = btn.dataset.sort; renderListings(); });
       });
       document.getElementById('chip-verified').addEventListener('click', () => {
-        if (!state.isPremium) { openPlus('Verified-Only filter requires Roommate Match Plus.'); return; }
+        if (!state.isPremium) { document.getElementById('plus-modal').classList.remove('hidden'); return; }
         state.filters.verifiedOnly = !state.filters.verifiedOnly;
         renderListings();
       });
       document.getElementById('chip-diet').addEventListener('click', () => {
-        if (!state.isPremium) { openPlus('Exact Diet filter requires Roommate Match Plus.'); return; }
+        if (!state.isPremium) { document.getElementById('plus-modal').classList.remove('hidden'); return; }
         state.filters.exactDietOnly = !state.filters.exactDietOnly;
         renderListings();
       });
 
-      // Detail modal
-      document.getElementById('close-detail-modal').addEventListener('click', () => document.getElementById('detail-modal').classList.add('hidden'));
-      document.getElementById('dm-chat-btn').addEventListener('click', () => {
+      document.getElementById('open-filter-btn').addEventListener('click', () => document.getElementById('filter-sheet').classList.remove('hidden'));
+      document.getElementById('close-filter-btn').addEventListener('click', () => document.getElementById('filter-sheet').classList.add('hidden'));
+      document.getElementById('sf-rent').addEventListener('input', (e) => {
+        document.getElementById('sf-rent-val').textContent = `₹${Number(e.target.value).toLocaleString('en-IN')}`;
+      });
+      document.getElementById('sf-reset-btn').addEventListener('click', () => {
+        state.filters = { location: 'All', sort: 'match', furnishing: 'All', minRooms: 0, maxRent: 25000, verifiedOnly: false, exactDietOnly: false };
+        document.getElementById('f-location').value = 'All';
+        document.getElementById('sf-furn').value = 'All';
+        document.getElementById('sf-rooms').value = '0';
+        document.getElementById('sf-rent').value = 25000;
+        document.getElementById('sf-rent-val').textContent = '₹25,000';
+        document.getElementById('filter-sheet').classList.add('hidden');
+        renderListings();
+      });
+      document.getElementById('sf-apply-btn').addEventListener('click', () => {
+        if (!useFreeSearch()) { document.getElementById('filter-sheet').classList.add('hidden'); return; }
+        state.filters.furnishing = document.getElementById('sf-furn').value;
+        state.filters.minRooms = Number(document.getElementById('sf-rooms').value);
+        state.filters.maxRent = Number(document.getElementById('sf-rent').value);
+        document.getElementById('filter-sheet').classList.add('hidden');
+        renderListings();
+      });
+
+      // 6. Detail Sheet -> IG DM
+      document.getElementById('close-detail-btn').addEventListener('click', () => document.getElementById('detail-modal').classList.add('hidden'));
+      document.getElementById('dt-chat-btn').addEventListener('click', () => {
         document.getElementById('detail-modal').classList.add('hidden');
         state.activeChatId = state.selectedId;
+        state.mobileThreadOpen = true;
         ensureChat(state.activeChatId);
         navigate('chat');
       });
 
-      // Chat & Masked Call
-      document.getElementById('chat-form').addEventListener('submit', (e) => {
+      // 7. IG Chat & Masked Call
+      document.getElementById('ig-back-btn').addEventListener('click', () => {
+        state.mobileThreadOpen = false;
+        syncMobileChatPanes();
+      });
+      document.getElementById('dm-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        const inp = document.getElementById('chat-input');
-        sendMsg(inp.value);
+        const inp = document.getElementById('dm-input');
+        sendDM(inp.value);
         inp.value = '';
       });
-      document.querySelectorAll('[data-quick]').forEach(b => b.addEventListener('click', () => sendMsg(b.dataset.quick)));
-      document.getElementById('vibe-btn').addEventListener('click', () => {
+      document.getElementById('dm-heart-quick').addEventListener('click', () => sendDM('❤️'));
+      document.querySelectorAll('[data-quick]').forEach(b => b.addEventListener('click', () => sendDM(b.dataset.quick)));
+      document.getElementById('dm-vibe-btn').addEventListener('click', () => {
         const c = state.chats[state.activeChatId];
         c.vibeOk = !c.vibeOk;
-        renderChat();
-        if (c.vibeOk) toast('Vibe Match confirmed! Masked Call unlocked.');
+        renderIGChat();
+        if (c.vibeOk) toast('Vibe OK confirmed! Masked Call unlocked.');
       });
-      document.getElementById('masked-call-btn').addEventListener('click', () => {
+      document.getElementById('dm-call-btn').addEventListener('click', () => {
         const c = state.chats[state.activeChatId];
-        if (!c || !c.vibeOk) { toast('Click "Confirm Vibe OK" first to unlock Masked Call'); return; }
+        if (!c || !c.vibeOk) { toast('Tap "Vibe OK?" first to unlock Masked Call'); return; }
         const item = state.listings.find(l => l.id === state.activeChatId);
         document.getElementById('call-avatar').textContent = item.roommate.initials;
         document.getElementById('call-name').textContent = item.roommate.name;
@@ -1494,51 +1620,19 @@
       });
       document.getElementById('call-mute-btn').addEventListener('click', () => {
         state.callMuted = !state.callMuted;
-        document.getElementById('call-mute-btn').className = `w-12 h-12 rounded-full flex items-center justify-center transition ${state.callMuted ? 'bg-amber-400 text-slate-950' : 'bg-white/10 hover:bg-white/20 text-white'}`;
+        document.getElementById('call-mute-btn').className = `w-14 h-14 rounded-full flex items-center justify-center transition ${state.callMuted ? 'bg-amber-400 text-slate-950' : 'bg-white/10 text-white'}`;
       });
 
-      // Verify actions
-      document.getElementById('v-phone-btn').addEventListener('click', () => {
-        state.user.phoneVerified = true;
-        document.getElementById('v-phone-pill').textContent = 'Verified';
-        document.getElementById('v-phone-pill').className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-700';
-        renderVerify();
-        toast('Phone OTP verified!');
-      });
-      document.getElementById('v-id-btn').addEventListener('click', () => {
-        state.user.idVerified = true;
-        document.getElementById('v-id-pill').textContent = 'Verified';
-        document.getElementById('v-id-pill').className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-700';
-        renderVerify();
-        toast('Govt ID verified!');
-      });
-      document.getElementById('v-prop-btn').addEventListener('click', () => {
-        state.user.propVerified = true;
-        document.getElementById('v-prop-pill').textContent = 'Verified';
-        document.getElementById('v-prop-pill').className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-700';
-        renderVerify();
-        toast('Property proof verified!');
-      });
-
-      // Profile / Lifestyle Quiz
-      document.querySelectorAll('.q-opt').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.user[btn.dataset.q] = btn.dataset.val;
-          renderProfile();
-        });
-      });
+      // 8. Profile & Post
+      document.getElementById('prof-kyc-btn').addEventListener('click', () => { state.user.idVerified = true; syncUI(); toast('Govt ID Verified ✓'); });
+      document.getElementById('prof-prop-btn').addEventListener('click', () => { state.user.propVerified = true; syncUI(); toast('Property Proof Verified ✓'); });
+      document.querySelectorAll('.q-opt').forEach(b => b.addEventListener('click', () => { state.user[b.dataset.q] = b.dataset.val; renderProfile(); }));
       document.getElementById('q-budget-slider').addEventListener('input', (e) => {
         state.user.budget = Number(e.target.value);
         document.getElementById('q-budget-val').textContent = `₹${state.user.budget.toLocaleString('en-IN')} / mo`;
       });
-      document.getElementById('q-save-btn').addEventListener('click', () => {
-        state.user.name = document.getElementById('u-name-input').value.trim() || 'Kiran Reddy';
-        syncUI();
-        toast('Preferences saved! Match % updated.');
-        navigate('discover');
-      });
+      document.getElementById('q-save-btn').addEventListener('click', () => { toast('Vibe updated! Match % recalculated.'); navigate('discover'); });
 
-      // Post room
       document.getElementById('post-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const tier = document.querySelector('input[name="p-tier"]:checked').value;
@@ -1556,88 +1650,24 @@
           verifiedId: true,
           verifiedProperty: tier === 'featured' || state.user.propVerified,
           featured: tier === 'featured',
-          note: 'Newly listed verified vacancy.',
-          roommate: { name: state.user.name, initials: init, age: 25, diet: state.user.diet, role: state.user.role, sleep: state.user.sleep, workMode: state.user.workMode, bio: 'Verified host looking for a compatible roommate.' }
+          note: 'Freshly posted verified room — zero brokerage.',
+          roommate: { name: state.user.name, initials: init, age: 25, diet: state.user.diet, role: state.user.role, sleep: state.user.sleep, workMode: state.user.workMode, bio: 'Verified host looking for a sane, compatible roommate.' }
         });
         document.getElementById('p-title').value = '';
-        toast(tier === 'featured' ? 'Featured listing published!' : 'Vacant room published!');
+        toast(tier === 'featured' ? 'Featured listing live!' : 'Vacant room published!');
         navigate('discover');
       });
 
-      // Auth Flow (Login / Register -> Enter Inside App)
-      function enterWorkspace(welcomeMsg) {
-        document.getElementById('auth-screen').classList.add('hidden');
-        document.getElementById('app-workspace').classList.remove('hidden');
+      // 9. Plus Modal
+      document.querySelectorAll('.open-plus-btn').forEach(b => b.addEventListener('click', () => { closeDrawer(); document.getElementById('plus-modal').classList.remove('hidden'); }));
+      document.getElementById('close-plus-btn').addEventListener('click', () => document.getElementById('plus-modal').classList.add('hidden'));
+      document.getElementById('pm-activate-btn').addEventListener('click', () => {
+        state.isPremium = true;
         syncUI();
-        navigate('discover');
-        if (welcomeMsg) toast(welcomeMsg);
-      }
-
-      function exitWorkspace() {
-        closeMobileDrawer();
-        document.getElementById('app-workspace').classList.add('hidden');
-        document.getElementById('auth-screen').classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        toast('Signed out');
-      }
-
-      function setAuthTab(mode) {
-        const isLogin = mode === 'login';
-        document.getElementById('login-form').classList.toggle('hidden', !isLogin);
-        document.getElementById('register-form').classList.toggle('hidden', isLogin);
-        document.getElementById('auth-tab-login').className = isLogin
-          ? 'py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-sm transition'
-          : 'py-2.5 rounded-xl text-xs font-extrabold t-muted transition';
-        document.getElementById('auth-tab-register').className = !isLogin
-          ? 'py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-sm transition'
-          : 'py-2.5 rounded-xl text-xs font-extrabold t-muted transition';
-      }
-
-      document.getElementById('auth-tab-login').addEventListener('click', () => setAuthTab('login'));
-      document.getElementById('auth-tab-register').addEventListener('click', () => setAuthTab('register'));
-
-      document.getElementById('login-send-otp').addEventListener('click', () => {
-        document.getElementById('login-otp').value = '4829';
-        toast('Demo OTP 4829 sent!');
+        document.getElementById('plus-modal').classList.add('hidden');
+        renderListings();
+        toast('Roommate Match Plus activated!');
       });
-
-      document.getElementById('login-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        state.user.phoneVerified = true;
-        document.getElementById('v-phone-pill').textContent = 'Verified';
-        document.getElementById('v-phone-pill').className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-700';
-        enterWorkspace(`Welcome back, ${state.user.name}!`);
-      });
-
-      document.getElementById('reg-budget').addEventListener('input', (e) => {
-        document.getElementById('reg-budget-val').textContent = `₹${Number(e.target.value).toLocaleString('en-IN')} / mo`;
-      });
-
-      document.getElementById('register-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        state.user.name = document.getElementById('reg-name').value.trim() || 'Kiran Reddy';
-        state.user.role = document.getElementById('reg-role').value;
-        state.user.diet = document.getElementById('reg-diet').value;
-        state.user.sleep = document.getElementById('reg-sleep').value;
-        state.user.workMode = document.getElementById('reg-work').value;
-        state.user.budget = Number(document.getElementById('reg-budget').value);
-        state.user.phoneVerified = true;
-        document.getElementById('v-phone-pill').textContent = 'Verified';
-        document.getElementById('v-phone-pill').className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-700';
-        enterWorkspace(`Account created! Showing matches for ${state.user.name}.`);
-      });
-
-      document.getElementById('auth-demo-enter').addEventListener('click', () => {
-        state.user.phoneVerified = true;
-        enterWorkspace('Entered with demo profile!');
-      });
-
-      document.querySelectorAll('.logout-trigger').forEach(btn => {
-        btn.addEventListener('click', exitWorkspace);
-      });
-
-      syncUI();
-      if (window.lucide) lucide.createIcons();
     });
   </script>
 </body>
